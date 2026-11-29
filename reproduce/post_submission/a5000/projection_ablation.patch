@@ -1,0 +1,341 @@
+diff --git a/runtime/backend/ggml/src/ggml-cuda/mmvq.cu b/runtime/backend/ggml/src/ggml-cuda/mmvq.cu
+index d32828d..47f3fad 100644
+--- a/runtime/backend/ggml/src/ggml-cuda/mmvq.cu
++++ b/runtime/backend/ggml/src/ggml-cuda/mmvq.cu
+@@ -1507,6 +1507,7 @@ void ggml_cuda_mul_mat_vec_q(
+ 
+ 
+     if (hs_native4_marked(dst)) {
++        extern int hs_followup_projection_split();
+         hs_native4_require(src0,src1,dst);
+         if(ids || fusion)throw std::runtime_error("Native4 rejects IDs and fused arithmetic");
+         // The existing C1 graph has [K,1,q] input and [M,1,q] output.
+@@ -1524,12 +1525,18 @@ void ggml_cuda_mul_mat_vec_q(
+         }
+         // Existing full-batch Q8_1 preparation above is shared by every column.
+         // No new dot implementation, reduction tree, or activation format.
+-        hs_work_native4(ne11);
+-        hs_work_dot(ne11);
+-        mul_mat_vec_q_switch_type(src0->data,src0->type,src1_q8_1.get(),nullptr,fusion_local,
+-            dst_d,ne00,ne01,int(ne11),s01,s11,s1,
+-            1,1,1,s02,int(ne11*s11),int(ne11*s1),
+-            1,1,s03,int(ne11*s11),int(ne11*s1),0,stream);
++        const int split = ne11 == 4 ? hs_followup_projection_split() : 0;
++        for (int64_t begin = 0; begin < ne11; ) {
++            const int width = split && begin == 0 ? split : int(ne11 - begin);
++            if (width > 1) hs_work_native4(width);
++            hs_work_dot(width);
++            mul_mat_vec_q_switch_type(src0->data,src0->type,
++                src1_q8_1.get() + begin*s11*sizeof(block_q8_1),nullptr,fusion_local,
++                dst_d + begin*s1,ne00,ne01,width,s01,s11,s1,
++                1,1,1,s02,int(width*s11),int(width*s1),
++                1,1,s03,int(width*s11),int(width*s1),0,stream);
++            begin += width;
++        }
+         return;
+     }
+     if (hs_strong_marked(dst)) {
+diff --git a/runtime/backend/src/llama-graph.cpp b/runtime/backend/src/llama-graph.cpp
+index cbdb4fb..6614953 100644
+--- a/runtime/backend/src/llama-graph.cpp
++++ b/runtime/backend/src/llama-graph.cpp
+@@ -4,9 +4,10 @@ extern "C" int hs_strong_selected_arm();
+ #include "../ggml/src/hs_loop4_tensor.hpp"
+ #include "hs_reference_batching.hpp"
+ #include "hs_scope.h"
++extern "C" int hs_followup_intervention();
+ static hs_reference_batching::PolicyIdentity hs_reference_policy_identity() {
+     return {hs_reference_batching::Backend::cuda, hs_scope::layout95(),
+-        hs_scope::active, false, hs_scope::active, 1};
++        hs_scope::active, false, hs_scope::active, hs_followup_intervention() == 1 ? 2u : hs_followup_intervention() == 2 ? 3u : 1u};
+ }
+ #include "llama-graph.h"
+ #include "hsc_counter.h"
+@@ -3051,7 +3052,7 @@ ggml_tensor * llm_graph_context::build_attn(
+     const auto & prefix=inp->prefix_n_kv;
+     bool ordered=ubatch.pos && ubatch.n_seqs_unq==1;
+     for (uint32_t row=1;ordered && row<ubatch.n_tokens;++row) ordered=ubatch.pos[row]==ubatch.pos[0]+int(row);
+-    const bool grouped=hs_query_batch && cparams.causal_attn && !cparams.flash_attn && ordered &&
++    const bool grouped=hs_followup_intervention()!=1 && hs_query_batch && cparams.causal_attn && !cparams.flash_attn && ordered &&
+         q->ne[2]>1 && prefix.size()==size_t(q->ne[2]) && (prefix.front()!=prefix.back() || q->ne[2]>4) &&
+         k->ne[3]==1 && v->ne[3]==1 && kq_b==nullptr && sinks==nullptr && v_mla==nullptr;
+     if (hs_query_batch && std::getenv("HS_RTX164_TRACE") && !prefix.empty()) {
+@@ -3059,6 +3060,13 @@ ggml_tensor * llm_graph_context::build_attn(
+             il,(long long)q->ne[1],(long long)k->ne[1],(long long)q->ne[2],prefix.front(),prefix.back(),grouped,ubatch.pos ? int(ubatch.pos[0]) : -1);
+     }
+     ggml_tensor * cur=nullptr;
++    if (hs_followup_intervention()==1) {
++        GGML_ASSERT(hs_query_batch && cparams.causal_attn && !cparams.flash_attn && ordered &&
++                q->ne[2]==4 && k->ne[3]==1 && v->ne[3]==1 && kq_mask &&
++                prefix.size()==4 && prefix.back()==k->ne[2] && prefix.back()==kq_mask->ne[0]);
++        if (il==0 && std::getenv("HS_TPDS_TRACE"))
++            std::fprintf(stderr,"FOLLOWUP_UNIFORM base=%d width=4 extent=%u\n",int(ubatch.pos[0]),prefix.back());
++    }
+     if (grouped) {
+         const bool transposed=v->nb[1]>v->nb[2];
+         const uint64_t arithmetic = 1 + uint64_t(q->type) + (uint64_t(k->type) << 8) + (uint64_t(v->type) << 16);
+@@ -3073,7 +3081,8 @@ ggml_tensor * llm_graph_context::build_attn(
+           for (size_t begin=run.begin; begin<run.end; begin+=tile) {
+             auto planned=run; planned.begin=begin;
+             planned.end=std::min(run.end,begin+tile);
+-            const int64_t width=planned.end-planned.begin,extent=planned.requirement.extent;
++            const int64_t width=planned.end-planned.begin;
++            const int64_t extent=hs_followup_intervention()==2 ? k->ne[2] : planned.requirement.extent;
+             GGML_ASSERT(extent>0 && extent<=k->ne[2] && extent<=kq_mask->ne[0]);
+             auto * qg=ggml_view_3d(ctx0,q,q->ne[0],q->ne[1],width,q->nb[1],q->nb[2],begin*q->nb[2]);
+             auto * kg=ggml_view_4d(ctx0,k,k->ne[0],k->ne[1],extent,1,k->nb[1],k->nb[2],k->nb[3],0);
+diff --git a/runtime/local/src/followup_replay.inc b/runtime/local/src/followup_replay.inc
+new file mode 100644
+index 0000000..9742806
+--- /dev/null
++++ b/runtime/local/src/followup_replay.inc
+@@ -0,0 +1,200 @@
++// PR #322 transaction replay. The original fixed-history entry remains available.
++#ifndef REAL_SD_ORACLE
++extern "C" void hs_followup_set_intervention(int);
++struct FollowupIntervention {
++    explicit FollowupIntervention(int selected) { hs_followup_set_intervention(selected); }
++    ~FollowupIntervention() { hs_followup_set_intervention(0); }
++};
++#endif
++
++static std::vector<int> followup_tokenize(const llama_vocab* vocab, const std::string& text) {
++    const int count = -llama_tokenize(vocab, text.data(), text.size(), nullptr, 0, true, false);
++    need(count > 0, "Public text must tokenize to a nonempty sequence");
++    std::vector<int> tokens(count);
++    need(llama_tokenize(vocab, text.data(), text.size(), tokens.data(), count, true, false) == count,
++            "Stable public-text tokenization");
++    return tokens;
++}
++
++static json followup_request(const json& task, Context& target, llama_model* model,
++                             const json& config, const fs::path& directory) {
++    const auto name = task.at("strategy").get<std::string>();
++    const auto stage = task.at("stage").get<std::string>();
++#ifdef REAL_SD_ORACLE
++    need(name == "R" && (stage == "qualification" || stage == "freeze"), "Independent reference mode");
++#else
++    need((name == "SIMPLE" || name == "LOCAL" || name == "U_full" || name == "F" || name == "U_extent") &&
++            (stage == "qualification" || stage == "timing"), "Candidate experiment mode");
++    phase_lowering = name == "SIMPLE" ? "SIMPLE" : "LOCAL";
++    hs_work_reset();
++    hsc::w = {};
++    hsc::w.active = true;
++#endif
++    const auto* vocab = llama_model_get_vocab(model);
++    const int vocabulary = llama_vocab_n_tokens(vocab);
++    const bool capture = stage != "timing";
++    const bool freeze = stage == "freeze";
++    const int cap = task.at("cap");
++    const int start = task.at("position");
++    need(cap > 0 && start > 0 && start <= 1024, "Positive cap and valid initial position");
++    auto history = task.contains("history_ids") ? task.at("history_ids").get<std::vector<int>>() :
++            followup_tokenize(vocab, task.at("text").get<std::string>());
++    const auto eog = [&](int token) { return llama_vocab_is_eog(vocab, token); };
++    const auto legal = [&](int token) { return token >= 0 && token < vocabulary; };
++    need(history.size() >= size_t(start) && std::all_of(history.begin(), history.end(), legal),
++            "Legal complete history");
++    auto proposals = task.at("proposals").get<std::vector<int>>();
++    need(std::all_of(proposals.begin(), proposals.end(), legal), "Legal frozen proposals");
++
++    if (task.value("take_text_suffix", false)) {
++        need(freeze && history.size() >= size_t(start + 3), "Reference requires three suffix tokens");
++        proposals.assign(history.begin() + start, history.begin() + start + 3);
++    }
++    history.resize(start);
++    const int prompt = task.at("prompt_tokens");
++    need(prompt > 0 && prompt <= start && cap <= 1024 - prompt + 1, "Initial prompt and cap fit context");
++
++    target.reset(false, directory);
++    if (task.value("clear_buffers", true)) {
++        llama_memory_clear(llama_get_memory(target.c), true);
++        llama_synchronize(target.c);
++    }
++    std::vector<float> frontier;
++    if (task.contains("restore_state")) {
++#ifndef REAL_SD_ORACLE
++        std::ifstream state(task.at("restore_state").get<std::string>(), std::ios::binary);
++        std::vector<uint8_t> bytes((std::istreambuf_iterator<char>(state)), std::istreambuf_iterator<char>());
++        need(!bytes.empty() && llama_state_seq_set_data(target.c, bytes.data(), bytes.size(), 0) == bytes.size(),
++                "Complete canonical reference-state restore");
++        auto memory = llama_get_memory(target.c);
++        need(llama_memory_seq_pos_min(memory, 0) == 0 && llama_memory_seq_pos_max(memory, 0) == start-1,
++                "Restored dense position map");
++        std::ifstream scores(task.at("restore_scores").get<std::string>(), std::ios::binary);
++        frontier.resize(vocabulary);
++        scores.read(reinterpret_cast<char*>(frontier.data()), vocabulary*sizeof(float));
++        need(scores && scores.peek() == EOF, "Complete canonical reference frontier restore");
++        llama_synchronize(target.c);
++#else
++        need(false, "Independent R produces its own prefix");
++#endif
++    } else {
++        auto prefill = target.decode(history, 0, false, "PREFILL");
++        frontier = std::move(prefill.back());
++    }
++    int pending = greedy(frontier);
++    int base = start;
++    int generated = start - prompt + 1;
++    json states = json::array();
++    json calls = json::array();
++    auto save_state = [&](const std::string& label, int position, int next) {
++        if (!capture) return;
++        auto snapshot = canonical_state(target.c, model, next, position,
++                                        config.at("target_sha256"), "target");
++        const auto file = "states/" + label + ".bin";
++        write_bytes(directory / file, snapshot.native.data(), snapshot.native.size());
++        states.push_back({{"stage", label}, {"path", file}, {"proof", snapshot.proof}});
++    };
++    auto save_rows = [&](const std::string& label, const std::vector<std::vector<float>>& rows) {
++        if (!capture) return;
++        for (size_t row = 0; row < rows.size(); ++row) {
++            write_bytes(directory / ("scores/" + label + "-" + std::to_string(row) + ".f32"),
++                        rows[row].data(), rows[row].size()*sizeof(float));
++        }
++    };
++
++    json recipe = json::array();
++    const auto skip = [&](const char* reason) {
++        return json{{"status", "ineligible"}, {"reason", reason}, {"strategy", name},
++                    {"position", base}, {"remaining", cap - generated}};
++    };
++    if (generated >= cap || eog(pending)) return skip("incoming EOG or generation cap");
++    if (real_sd::proposal_limit(generated, cap) != 3 || base+4 > 1024 || proposals.size()!=3)
++        return skip("primary does not admit four rows");
++    if (std::any_of(proposals.begin(), proposals.end(), eog))
++        return skip("frozen primary proposals contain EOG");
++
++    save_rows("prefix", {frontier});
++    save_state("prefix", base, pending);
++    const auto frozen = task.value("recipe", json::array());
++    const int steps = stage == "timing" ? 1 : 2;
++    for (int step = 0; step < steps; ++step) {
++        if (step > 0) {
++            if (task.contains("continuation_proposals")) {
++                proposals = task.at("continuation_proposals").get<std::vector<int>>();
++            }
++            const size_t limit = real_sd::proposal_limit(generated, cap);
++            if (proposals.size() > limit) proposals.resize(limit);
++        }
++        if (base+int(proposals.size())+1 > 1024) return skip("successor exceeds physical capacity");
++        need(std::all_of(proposals.begin(), proposals.end(), legal), "Legal continuation proposals");
++        const auto entry = json{{"base", base}, {"seed", pending}, {"proposals", proposals},
++                           {"remaining", cap-generated}};
++        recipe.push_back(entry);
++        if (!freeze && (size_t(step) >= frozen.size() || frozen.at(step) != entry)) {
++            return {{"status", "diverged"}, {"reason", "own verifier entry disagrees with R"},
++                    {"recipe", recipe}, {"calls", calls}, {"checkpoints", states}, {"strategy", name}};
++        }
++        std::vector<int> tokens{pending};
++        tokens.insert(tokens.end(), proposals.begin(), proposals.end());
++        const auto before = local_work();
++        std::vector<std::vector<float>> output;
++        const char* phase = step == 0 ? "FOLLOWUP_PRIMARY" : "FOLLOWUP_SUCCESSOR";
++#ifndef REAL_SD_ORACLE
++        const bool profile_primary = step == 0 && task.value("profile_primary", false);
++        if (profile_primary) need(cudaProfilerStart() == cudaSuccess, "CUPTI capture start");
++#endif
++        const auto began = ns();
++#ifdef REAL_SD_ORACLE
++        for (size_t row = 0; row < tokens.size(); ++row) {
++            auto one = target.decode({tokens[row]}, base+int(row), false, phase);
++            output.push_back(std::move(one.front()));
++        }
++#else
++        {
++            const FollowupIntervention intervention(step == 0 && name == "U_full" ? 1 :
++                                                   step == 0 && name == "F" ? 3 :
++                                                   step == 0 && name == "U_extent" ? 2 : 0);
++            output = target.decode(tokens, base, true, phase);
++        }
++#endif
++        std::vector<int> decisions;
++        for (const auto& row : output) {
++            need(row.size() == size_t(vocabulary), "Requested complete score row");
++            decisions.push_back(greedy(row));
++        }
++        const auto label = step == 0 ? std::string("primary") : std::string("successor");
++        save_state(label + "_uncommitted", base+int(tokens.size()), decisions.back());
++#ifdef REAL_SD_ORACLE
++        const auto commit = reference_commit(proposals, decisions, prompt, generated, cap, vocab);
++#else
++        const auto commit = real_sd::select(proposals, decisions, base, generated, cap, eog);
++#endif
++        target.trim(commit.keep);
++        llama_synchronize(target.c);
++        const auto ended = ns();
++#ifndef REAL_SD_ORACLE
++        if (profile_primary) need(cudaProfilerStop() == cudaSuccess, "CUPTI capture stop");
++#endif
++        Cycle cycle{base, pending, int(proposals.size()), 0, proposals, decisions, commit};
++        const auto after = local_work();
++        json work = json::object();
++        for (const auto& item : after.items()) {
++            if (item.key() != "P4")
++                work[item.key()] = item.value().get<uint64_t>() - before.at(item.key()).get<uint64_t>();
++        }
++        calls.push_back({{"stage", label}, {"trace", cycle.as_json()}, {"work", work},
++                         {"transaction_ns", ended-began}, {"heavy_observer", capture},
++                         {"committed_score_sha256", digest_bytes(output.at(commit.row).data(),
++                                                                  vocabulary*sizeof(float))}});
++        pending = commit.pending;
++        base = commit.keep;
++        generated += int(commit.emitted.size());
++        save_rows(label, output);
++        save_state(label + "_commit", base, pending);
++        if (commit.done) break;
++    }
++    return {{"status", "complete"}, {"strategy", name}, {"stage", stage}, {"recipe", recipe},
++            {"history_sha256", digest_text(json(history).dump())}, {"calls", calls},
++            {"checkpoints", states}, {"executions", target.execution()},
++            {"target_rows", target.rows}, {"draft_rows", 0}};
++}
+diff --git a/runtime/local/src/native.cpp b/runtime/local/src/native.cpp
+index 974ac78..474ed7f 100644
+--- a/runtime/local/src/native.cpp
++++ b/runtime/local/src/native.cpp
+@@ -187,6 +187,7 @@ struct Cycle {
+ };
+ 
+ #include "local_replay.inc"
++#include "followup_replay.inc"
+ 
+ static json request(const json& command,Context& first,Context* second,Context* draft_pool,llama_model* tm,llama_model* dm,
+                     const json& config,const fs::path& dir){
+@@ -477,7 +478,21 @@ need(!fs::exists(out),"Fresh native window");fs::create_directories(out);
+ #endif
+             const auto dir=out/active;fs::create_directories(dir);write_json(dir/"COMMAND.json",command);
+             json r;
++            if (req.at("experiment") == "a5000_local_followup_v1") {
++#ifdef REAL_SD_ORACLE
++                r = followup_request(req, *b, target, config, dir);
++#else
++                r = followup_request(req, *c, target, config, dir);
++#endif
++                write_json(dir/"RECEIPT.json", r);
++                event({{"event","result"},{"request_id",active},{"receipt",(dir/"RECEIPT.json").string()}});
++                active.clear();
++                continue;
++            }
+             need(req.at("experiment")=="a5000_local_boundary_v1","Frozen LOCAL request kind");
++#ifndef REAL_SD_ORACLE
++            phase_lowering = local_lowering();
++#endif
+ #ifdef REAL_SD_ORACLE
+             r=local_request(command,*b,target,config,dir);
+ #else
+diff --git a/runtime/local/src/work_counts.cpp b/runtime/local/src/work_counts.cpp
+index 4050a7a..f3c8b71 100644
+--- a/runtime/local/src/work_counts.cpp
++++ b/runtime/local/src/work_counts.cpp
+@@ -4,6 +4,10 @@
+ #include <vector>
+ #include <stdexcept>
+ static std::atomic<int> selected_arm{0};
++static thread_local int followup_intervention = 0;
++extern "C" void hs_followup_set_intervention(int value) { followup_intervention = value; }
++extern "C" int hs_followup_intervention() { return followup_intervention; }
++int hs_followup_projection_split() { return followup_intervention == 3 ? 3 : 0; }
+ extern "C" int hs_strong_selected_arm() { return selected_arm.load(); }
+ static thread_local bool decode_in_flight=false;
+ extern "C" void hs_strong_select_arm_at_boundary(int arm) {

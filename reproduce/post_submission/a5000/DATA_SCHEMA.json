@@ -1,0 +1,276 @@
+{
+  "format_version": 1,
+  "anonymization": "Sequential IDs preserve sorted source-key order inside each study. No source-key mapping is distributed. F32 V IDs retain frozen prediction order.",
+  "booleans": "CSV booleans are 0/1. Empty cells mean not measured / not applicable, not equality.",
+  "timing_units": "Integer nanoseconds; original precision retained. Warmups are explicit and excluded from estimates.",
+  "source_ids": "Refer to source_fingerprints.json. Source fingerprints bind maintainer originals, not a public replay dependency.",
+  "tables": {
+    "ablation_timings.csv": {
+      "rows": 1152,
+      "fields": [
+        "root",
+        "stratum",
+        "visit",
+        "source_id",
+        "panel",
+        "geometry",
+        "arm",
+        "kind",
+        "block",
+        "transaction_ns",
+        "widths",
+        "scalar_extents",
+        "dot_calls",
+        "dot_columns",
+        "graphs_built",
+        "graphs_reused",
+        "kernel_calls",
+        "native4_columns",
+        "native4_dispatches",
+        "quant_calls",
+        "quant_rows"
+      ],
+      "empty": "not measured / not applicable; never imputed as pass"
+    },
+    "natural_opportunity.csv": {
+      "rows": 11,
+      "fields": [
+        "root",
+        "stratum",
+        "source_id",
+        "logical_cycles",
+        "crossed_cycles",
+        "incoming_lcp_rows",
+        "prefill_rebuild_rows",
+        "initial_verifier_head",
+        "fragmented_cycles",
+        "unresolved_crossing_recipes",
+        "prefill_fragmented_cycles",
+        "prefill_affected_ns",
+        "resident_ns",
+        "affected_baseline_verifier_ns",
+        "affected_verify_to_commit_ns",
+        "stop"
+      ],
+      "empty": "not measured / not applicable; never imputed as pass"
+    },
+    "stage_masks.csv": {
+      "rows": 240,
+      "fields": [
+        "panel",
+        "root",
+        "position",
+        "arm",
+        "pass",
+        "observed_first_stage",
+        "frozen_mask",
+        "length_table_mask",
+        "source_id"
+      ],
+      "empty": "not measured / not applicable; never imputed as pass"
+    },
+    "joined_timings.csv": {
+      "rows": 144,
+      "fields": [
+        "root",
+        "stratum",
+        "position",
+        "block",
+        "arm",
+        "rank",
+        "transaction_ns",
+        "source_id"
+      ],
+      "empty": "not measured / not applicable; never imputed as pass"
+    },
+    "layout_qualification.csv": {
+      "rows": 270,
+      "fields": [
+        "layout",
+        "arm",
+        "reference",
+        "measured",
+        "pass",
+        "score_rows",
+        "state_equal",
+        "selection_equal",
+        "seed_equal",
+        "input_equal",
+        "first_phase",
+        "first_owner",
+        "first_position",
+        "source_id"
+      ],
+      "empty": "not measured / not applicable; never imputed as pass"
+    },
+    "service_timings.csv": {
+      "rows": 3264,
+      "fields": [
+        "panel",
+        "pair",
+        "block",
+        "contrast",
+        "visit",
+        "arm",
+        "policy",
+        "pair_ns",
+        "queued",
+        "completed",
+        "target_kv_bytes",
+        "reserved_slots",
+        "draft_slots",
+        "migration_count",
+        "migration_total_ns",
+        "migration_total_bytes",
+        "source_id"
+      ],
+      "empty": "not measured / not applicable; never imputed as pass"
+    },
+    "service_request_timings.csv": {
+      "rows": 6528,
+      "fields": [
+        "panel",
+        "pair",
+        "block",
+        "contrast",
+        "visit",
+        "arm",
+        "owner",
+        "admitted_ns",
+        "ttft_ns",
+        "done_ns",
+        "midrun_wait_ns",
+        "output_count",
+        "effective_output_count"
+      ],
+      "empty": "not measured / not applicable; never imputed as pass"
+    },
+    "service_case_geometry.csv": {
+      "rows": 52,
+      "fields": [
+        "panel",
+        "pair",
+        "geometry",
+        "owner0_prompt_rows",
+        "owner1_prompt_rows",
+        "fixed_private_owner0_capacity",
+        "fixed_private_owner1_capacity",
+        "fixed_private_budget_slots",
+        "source_id"
+      ],
+      "empty": "not measured / not applicable; never imputed as pass"
+    },
+    "service_qualification.csv": {
+      "rows": 588,
+      "fields": [
+        "panel",
+        "pair",
+        "arm",
+        "owner",
+        "measured",
+        "pass",
+        "score_rows",
+        "score_equal",
+        "commit_equal",
+        "outputs_equal",
+        "source_id"
+      ],
+      "empty": "not measured / not applicable; never imputed as pass"
+    },
+    "live_draft_qualification.csv": {
+      "rows": 15,
+      "fields": [
+        "root",
+        "arm",
+        "pass",
+        "score_rows",
+        "state_equal",
+        "selection_equal",
+        "seed_equal",
+        "input_equal",
+        "source_id"
+      ],
+      "empty": "not measured / not applicable; never imputed as pass"
+    },
+    "f32v_masks.csv": {
+      "rows": 64,
+      "fields": [
+        "root",
+        "kind",
+        "mask",
+        "pass",
+        "control_pass",
+        "score_rows",
+        "state_equal",
+        "selection_equal",
+        "seed_equal",
+        "input_equal",
+        "source_id"
+      ],
+      "empty": "not measured / not applicable; never imputed as pass"
+    },
+    "f32v_frozen_predictions.csv": {
+      "rows": 32,
+      "fields": [
+        "root",
+        "rule",
+        "mask",
+        "predicted_first_stage",
+        "source_id"
+      ],
+      "empty": "not measured / not applicable; never imputed as pass"
+    },
+    "f32v_layer0.csv": {
+      "rows": 32,
+      "fields": [
+        "root",
+        "row",
+        "QK_differences",
+        "softmax_differences",
+        "PV_differences",
+        "visible_P_differences",
+        "visible_V_differences",
+        "reference_zero_mask",
+        "candidate_zero_mask",
+        "reference_extent",
+        "candidate_extent",
+        "diagnostic_preserves_reference",
+        "diagnostic_preserves_candidate",
+        "source_id"
+      ],
+      "empty": "not measured / not applicable; never imputed as pass"
+    },
+    "f32v_dual_reference.csv": {
+      "rows": 4,
+      "fields": [
+        "root",
+        "shared_q1_matches_exclusive",
+        "direct_gather_matches_exclusive",
+        "direct_score_rows",
+        "source_id"
+      ],
+      "empty": "not measured / not applicable; never imputed as pass"
+    },
+    "f32v_propagation.csv": {
+      "rows": 432,
+      "fields": [
+        "root",
+        "layer",
+        "row",
+        "ffn_inp_differences",
+        "WO_differences",
+        "residual_differences",
+        "kq_differences",
+        "kq_soft_max_differences",
+        "kqv_differences",
+        "l_out_differences",
+        "source_id"
+      ],
+      "empty": "not measured / not applicable; never imputed as pass"
+    }
+  },
+  "synthetic_json_fields": {
+    "operands": "slot is a physical KV slot, not a vocabulary ID; p_bits and v_bits are synthetic IEEE-754 F32 words",
+    "observed_word": "synthetic native output only; no model score vectors"
+  }
+}

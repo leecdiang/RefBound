@@ -1,0 +1,403 @@
+{
+  "schema": "refbound-post-submission-validation-v1",
+  "status": "PASS",
+  "public_baseline": "de2192a57149150f4fea6811db2c3e8781563e2c",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "execution": "CPU only"
+  },
+  "clean_checkout": {
+    "status": "PASS",
+    "description": "Fresh clone of a candidate containing only the public base and reviewed exported files; no private source directory is part of the clone.",
+    "public_data_and_code_unchanged_after_preflight": true,
+    "only_post_preflight_changes": "This validation receipt and the enclosing distribution manifests."
+  },
+  "commands": [
+    {
+      "command": "python3 reproduce/scripts/reproduce.py",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 reproduce/post_submission/reproduce.py",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 verify.py",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 reproduce/post_submission/check_public.py",
+      "status": "PASS",
+      "exit_code": 0
+    }
+  ],
+  "original_statistics_maximum_reference_error": 1.2434497875801753e-14,
+  "results": {
+    "a5000_holdout": {
+      "roots": 8,
+      "mask_cells": 64,
+      "passing_mask_cells": 50,
+      "layer0_first_stage_matches": 8,
+      "rules": {
+        "f32_fused": {
+          "roots": 8,
+          "exact_minimum": 5,
+          "over_repaired": 3,
+          "missed_keep": 0,
+          "false_release_arms": 0
+        },
+        "length_table": {
+          "roots": 8,
+          "exact_minimum": 3,
+          "over_repaired": 5,
+          "missed_keep": 0,
+          "false_release_arms": 0
+        },
+        "old_f16_placement": {
+          "roots": 8,
+          "exact_minimum": 6,
+          "over_repaired": 2,
+          "missed_keep": 0,
+          "false_release_arms": 0
+        },
+        "block_only": {
+          "roots": 8,
+          "exact_minimum": 3,
+          "over_repaired": 5,
+          "missed_keep": 0,
+          "false_release_arms": 0
+        }
+      },
+      "direct_owner_gather_exclusive_matches": 4,
+      "dual_reference_denominator": 4
+    },
+    "a5000_confirmation": {
+      "direct/private": {
+        "complete_cells": 160,
+        "independent_pairs": 40,
+        "blocks": 4,
+        "time_change_pct": 42.456850497285146,
+        "crossed_95_pct": [
+          35.9127092515492,
+          49.393352349801724
+        ],
+        "paired_mean_delta_ms": 664.776637034375,
+        "aa_median_absolute_adjacent_log_pct": null,
+        "per_block_change_pct": {
+          "1": 42.86142602109611,
+          "2": 42.23308537626631,
+          "3": 42.466021763060894,
+          "4": 42.26774408482957
+        }
+      },
+      "direct/collect": {
+        "complete_cells": 160,
+        "independent_pairs": 40,
+        "blocks": 4,
+        "time_change_pct": -3.78639345761681,
+        "crossed_95_pct": [
+          -4.179235192044568,
+          -3.339258435641695
+        ],
+        "paired_mean_delta_ms": -81.885784553125,
+        "aa_median_absolute_adjacent_log_pct": null,
+        "per_block_change_pct": {
+          "1": -3.591597481829761,
+          "2": -4.0462955169746895,
+          "3": -3.8121026693766096,
+          "4": -3.694982731842505
+        }
+      }
+    },
+    "rtx_census": {
+      "primary": {
+        "ordinary": {
+          "pairs": 90,
+          "requests": 180,
+          "pair_forks": 46,
+          "request_forks": 51,
+          "zero_fork_pairs": 44,
+          "zero_fork_requests": 129,
+          "arithmetic": {
+            "prefill_internal": {
+              "rows": 9418,
+              "score_diff": 6114,
+              "argmax_diff": 72
+            },
+            "prefill_last": {
+              "rows": 180,
+              "score_diff": 176,
+              "argmax_diff": 2
+            },
+            "generation": {
+              "rows": 7935,
+              "score_diff": 7920,
+              "argmax_diff": 51
+            }
+          },
+          "prefill_argmax_change_without_published_fork_requests": 41,
+          "published_event_kinds": {
+            "token-vs-token": 51
+          },
+          "pair_exact_95": [
+            0.403458132715541,
+            0.6180125137474135
+          ],
+          "request_pair_bootstrap_95": [
+            0.22222222222222218,
+            0.34444444444444444
+          ]
+        },
+        "long_short": {
+          "pairs": 28,
+          "requests": 56,
+          "pair_forks": 18,
+          "request_forks": 21,
+          "zero_fork_pairs": 10,
+          "zero_fork_requests": 35,
+          "arithmetic": {
+            "prefill_internal": {
+              "rows": 29909,
+              "score_diff": 28877,
+              "argmax_diff": 279
+            },
+            "prefill_last": {
+              "rows": 56,
+              "score_diff": 56,
+              "argmax_diff": 0
+            },
+            "generation": {
+              "rows": 2624,
+              "score_diff": 2624,
+              "argmax_diff": 21
+            }
+          },
+          "prefill_argmax_change_without_published_fork_requests": 24,
+          "published_event_kinds": {
+            "token-vs-token": 21
+          },
+          "pair_exact_95": [
+            0.44065031274666644,
+            0.8135933399995545
+          ],
+          "request_pair_bootstrap_95": [
+            0.2674107142857143,
+            0.5
+          ]
+        }
+      },
+      "q4_revised_blind": {
+        "ordinary": {
+          "selected_pairs": 7,
+          "executed_pairs": 7,
+          "both_owners_executed_q4_pairs": 7,
+          "publication_equal_pairs": 7,
+          "score_equal_pairs": 7,
+          "requests_with_q4": 14
+        },
+        "long_short": {
+          "selected_pairs": 7,
+          "executed_pairs": 7,
+          "both_owners_executed_q4_pairs": 7,
+          "publication_equal_pairs": 7,
+          "score_equal_pairs": 7,
+          "requests_with_q4": 14
+        }
+      },
+      "q4_posthoc_primary_forks": {
+        "selected_pairs": 64,
+        "executed_pairs": 64,
+        "both_owners_executed_q4_pairs": 64,
+        "publication_equal_pairs": 64,
+        "score_equal_pairs": 64,
+        "requests_with_q4": 128
+      },
+      "q4_blind_posthoc_overlap_pairs": 9
+    },
+    "rtx_matched_context": {
+      "all": {
+        "pairs": 16,
+        "requests": 32,
+        "pair_forks": 10,
+        "request_forks": 12,
+        "zero_fork_pairs": 6,
+        "zero_fork_requests": 20
+      },
+      "unexposed_original_blind": {
+        "pairs": 14,
+        "requests": 28,
+        "pair_forks": 9,
+        "request_forks": 10,
+        "zero_fork_pairs": 5,
+        "zero_fork_requests": 18
+      },
+      "exposed": {
+        "pairs": 2,
+        "requests": 4,
+        "pair_forks": 1,
+        "request_forks": 2,
+        "zero_fork_pairs": 1,
+        "zero_fork_requests": 2
+      },
+      "checks": {
+        "private_repeat_equal": 16,
+        "shared_repeat_equal": 16,
+        "private_old_reference_equal": 16,
+        "shared_old_reference_equal": 16,
+        "old_shared_schedule_slots_match": 16
+      },
+      "old_first_positions_match_pairs": 16,
+      "first_forks_before_cross_owner_reuse": 11,
+      "first_forks": 12,
+      "exception_event_sequence": {
+        "pair": "p166",
+        "owner": 0,
+        "first_published_position": 47,
+        "peer_release_event": 998,
+        "first_cross_owner_reuse_event": 999,
+        "first_cross_owner_reuse_slot": 0,
+        "reuse_new_owner": 0,
+        "reuse_previous_owner": 1,
+        "reuse_previous_owner_release_event": 998,
+        "score_event": 1027,
+        "score_slot": 28,
+        "publication_event": 1028
+      },
+      "arithmetic": {
+        "prefill": {
+          "rows": 9468,
+          "score_changes": 8867,
+          "argmax_changes": 116
+        },
+        "generation": {
+          "rows": 1301,
+          "score_changes": 1301,
+          "argmax_changes": 12
+        }
+      }
+    },
+    "b570_q32_interaction": {
+      "estimate": 0.6123003570898953,
+      "ci95": [
+        0.6107206794945039,
+        0.6139974489787076
+      ],
+      "by_block": [
+        0.6115136943956918,
+        0.6096562358528115,
+        0.6148345368866298,
+        0.6111068967760047,
+        0.6111969395976317,
+        0.6155158739915588
+      ]
+    },
+    "b570_strong": {
+      "G17": {
+        "estimate": 0.7707994186266123,
+        "ci95": [
+          0.7680866896265316,
+          0.7727564114207911
+        ],
+        "by_block": [
+          0.7741039518832264,
+          0.7710465663310286,
+          0.7714655407784932,
+          0.7646380178391339,
+          0.7719822921790458,
+          0.7715936065833201
+        ]
+      },
+      "G18": {
+        "estimate": 1.021597783233396,
+        "ci95": [
+          1.0167374550688595,
+          1.0273074665849191
+        ],
+        "by_block": [
+          1.0166811038237842,
+          1.0171926996543659,
+          1.021373795894882,
+          1.0346894082133944,
+          1.0255319780236083,
+          1.0142563677125616
+        ]
+      }
+    }
+  },
+  "source_review": {
+    "method": "Explicit field-by-field export followed by independent schema, provenance, denominator and boundary review",
+    "private_sources_modified": false,
+    "new_archives": 0,
+    "raw_model_payloads_exported": false,
+    "source_fingerprints_are_public_downloads": false
+  },
+  "implementation_checks": [
+    {
+      "component": "A5000 projection ablation",
+      "check": "git apply --check reproduce/post_submission/a5000/projection_ablation.patch on the public baseline",
+      "status": "PASS",
+      "cuda_build": "not run"
+    },
+    {
+      "component": "RTX RUN-LOCAL",
+      "check": "Pinned identities and git apply --check on the three affected files after LF normalization",
+      "status": "PASS",
+      "cuda_build": "not run"
+    }
+  ],
+  "preserved": {
+    "paper_tree": "byte-identical to public baseline",
+    "original_statistics_data": "byte-identical to public baseline",
+    "original_statistics_script_and_source_map": "byte-identical to public baseline",
+    "citation": "unchanged; no new version declared",
+    "paper_git_tree": "1d4d6b93bac61bd8694ecb041f46d83a7fa9699d"
+  },
+  "not_executed": [
+    "new CUDA/Vulkan model runs",
+    "new GPU numerical qualification",
+    "rehash of withheld natural logits/KV/token payloads in the public checkout",
+    "paper recompilation"
+  ],
+  "interpretation": "Saved-record CPU statistics and synthetic CPU replay are distinct from original-device numerical replay.",
+  "coverage": {
+    "root_manifest_entries": 1862,
+    "total_files_including_self_bound_root_manifest": 1863,
+    "post_submission_manifest_entries": 60,
+    "post_submission_files_including_manifest": 61,
+    "statistics_manifest_entries": 79,
+    "relative_document_links_checked": 150,
+    "previously_public_files_added_to_top_level_coverage": 58
+  },
+  "external_http_checks": [
+    {
+      "url": "https://arxiv.org/abs/2610.03228",
+      "method": "HEAD",
+      "status": 200
+    },
+    {
+      "url": "https://codeload.github.com/ggml-org/llama.cpp/tar.gz/0fb8f157702702f33f4e018de8701b2569a1bc28",
+      "method": "HEAD",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/leecdiang/RefBound/tree/de2192a57149150f4fea6811db2c3e8781563e2c",
+      "method": "HEAD",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/leecdiang/RefBound/issues/new/choose",
+      "method": "HEAD",
+      "status": 200,
+      "note": "GitHub redirects unauthenticated issue creation to its public sign-in page."
+    }
+  ],
+  "result_file_sha256": {
+    "a5000.json": "5a6b18ddbc4c73235d476254b1fa8300c5f55fcd984016a69c64335809383ec0",
+    "rtx.json": "d413726eff4f5ffe3f7b2c674a3b8f468ea0a6deccfa2667ace82218376cf8f9",
+    "b570.json": "1ac707af171b7375c3bc44ed4b625502cf9a735dc10e68b3ffe9c22068d54a22"
+  }
+}

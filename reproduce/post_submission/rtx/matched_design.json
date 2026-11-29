@@ -1,0 +1,362 @@
+{
+  "common_program_sha256": "4b04ff8037a08fe55efb079d4ee0ddc7e7458b5716adf3548c9a447735c7d087",
+  "mathematics_modules": [
+    {
+      "role": "tensor_base",
+      "sha256": "2ac855dfa3a9af73e218e48c08d72ded40901d7539a39651058a8416e8129de6",
+      "census_sha256": "2ac855dfa3a9af73e218e48c08d72ded40901d7539a39651058a8416e8129de6"
+    },
+    {
+      "role": "cpu_math",
+      "sha256": "22d59605339754d74b9c8518c4823fb2fcce80bc8fbdcf36684b2930cde7319b",
+      "census_sha256": "22d59605339754d74b9c8518c4823fb2fcce80bc8fbdcf36684b2930cde7319b"
+    },
+    {
+      "role": "cuda_math",
+      "sha256": "16a7998ea95af01fbbe75cdbd59ad04ddf68f2da0556b5072b86233c30b753eb",
+      "census_sha256": "16a7998ea95af01fbbe75cdbd59ad04ddf68f2da0556b5072b86233c30b753eb"
+    },
+    {
+      "role": "tensor_runtime",
+      "sha256": "fc504d9f5e241b5885f27f173c5427aaec035802a11f735c01aaba81f3bafb69",
+      "census_sha256": "fc504d9f5e241b5885f27f173c5427aaec035802a11f735c01aaba81f3bafb69"
+    },
+    {
+      "role": "model_runtime",
+      "sha256": "1ba93d334acf82b182eaed58540dfd89b0844782141d81890a3d7b61d54d44ea",
+      "census_sha256": "1ba93d334acf82b182eaed58540dfd89b0844782141d81890a3d7b61d54d44ea"
+    }
+  ],
+  "context": {
+    "n_ctx": 3072,
+    "n_ctx_seq": 3072,
+    "n_seq_max": 2,
+    "n_batch": 32,
+    "n_ubatch": 32
+  },
+  "width": 1,
+  "observed": true,
+  "forced": false,
+  "runs": [
+    {
+      "pair": "p002",
+      "arm": "private",
+      "contexts": 2
+    },
+    {
+      "pair": "p002",
+      "arm": "shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p002",
+      "arm": "repeat-shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p002",
+      "arm": "repeat-private",
+      "contexts": 2
+    },
+    {
+      "pair": "p011",
+      "arm": "shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p011",
+      "arm": "private",
+      "contexts": 2
+    },
+    {
+      "pair": "p011",
+      "arm": "repeat-private",
+      "contexts": 2
+    },
+    {
+      "pair": "p011",
+      "arm": "repeat-shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p027",
+      "arm": "private",
+      "contexts": 2
+    },
+    {
+      "pair": "p027",
+      "arm": "shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p027",
+      "arm": "repeat-shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p027",
+      "arm": "repeat-private",
+      "contexts": 2
+    },
+    {
+      "pair": "p035",
+      "arm": "shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p035",
+      "arm": "private",
+      "contexts": 2
+    },
+    {
+      "pair": "p035",
+      "arm": "repeat-private",
+      "contexts": 2
+    },
+    {
+      "pair": "p035",
+      "arm": "repeat-shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p058",
+      "arm": "private",
+      "contexts": 2
+    },
+    {
+      "pair": "p058",
+      "arm": "shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p058",
+      "arm": "repeat-shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p058",
+      "arm": "repeat-private",
+      "contexts": 2
+    },
+    {
+      "pair": "p079",
+      "arm": "shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p079",
+      "arm": "private",
+      "contexts": 2
+    },
+    {
+      "pair": "p079",
+      "arm": "repeat-private",
+      "contexts": 2
+    },
+    {
+      "pair": "p079",
+      "arm": "repeat-shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p085",
+      "arm": "private",
+      "contexts": 2
+    },
+    {
+      "pair": "p085",
+      "arm": "shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p085",
+      "arm": "repeat-shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p085",
+      "arm": "repeat-private",
+      "contexts": 2
+    },
+    {
+      "pair": "p122",
+      "arm": "shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p122",
+      "arm": "private",
+      "contexts": 2
+    },
+    {
+      "pair": "p122",
+      "arm": "repeat-private",
+      "contexts": 2
+    },
+    {
+      "pair": "p122",
+      "arm": "repeat-shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p137",
+      "arm": "private",
+      "contexts": 2
+    },
+    {
+      "pair": "p137",
+      "arm": "shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p137",
+      "arm": "repeat-shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p137",
+      "arm": "repeat-private",
+      "contexts": 2
+    },
+    {
+      "pair": "p141",
+      "arm": "shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p141",
+      "arm": "private",
+      "contexts": 2
+    },
+    {
+      "pair": "p141",
+      "arm": "repeat-private",
+      "contexts": 2
+    },
+    {
+      "pair": "p141",
+      "arm": "repeat-shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p148",
+      "arm": "private",
+      "contexts": 2
+    },
+    {
+      "pair": "p148",
+      "arm": "shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p148",
+      "arm": "repeat-shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p148",
+      "arm": "repeat-private",
+      "contexts": 2
+    },
+    {
+      "pair": "p154",
+      "arm": "shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p154",
+      "arm": "private",
+      "contexts": 2
+    },
+    {
+      "pair": "p154",
+      "arm": "repeat-private",
+      "contexts": 2
+    },
+    {
+      "pair": "p154",
+      "arm": "repeat-shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p155",
+      "arm": "private",
+      "contexts": 2
+    },
+    {
+      "pair": "p155",
+      "arm": "shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p155",
+      "arm": "repeat-shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p155",
+      "arm": "repeat-private",
+      "contexts": 2
+    },
+    {
+      "pair": "p163",
+      "arm": "shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p163",
+      "arm": "private",
+      "contexts": 2
+    },
+    {
+      "pair": "p163",
+      "arm": "repeat-private",
+      "contexts": 2
+    },
+    {
+      "pair": "p163",
+      "arm": "repeat-shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p165",
+      "arm": "private",
+      "contexts": 2
+    },
+    {
+      "pair": "p165",
+      "arm": "shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p165",
+      "arm": "repeat-shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p165",
+      "arm": "repeat-private",
+      "contexts": 2
+    },
+    {
+      "pair": "p166",
+      "arm": "shared",
+      "contexts": 1
+    },
+    {
+      "pair": "p166",
+      "arm": "private",
+      "contexts": 2
+    },
+    {
+      "pair": "p166",
+      "arm": "repeat-private",
+      "contexts": 2
+    },
+    {
+      "pair": "p166",
+      "arm": "repeat-shared",
+      "contexts": 1
+    }
+  ]
+}

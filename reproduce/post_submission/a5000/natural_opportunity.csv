@@ -1,0 +1,12 @@
+root,stratum,source_id,logical_cycles,crossed_cycles,incoming_lcp_rows,prefill_rebuild_rows,initial_verifier_head,fragmented_cycles,unresolved_crossing_recipes,prefill_fragmented_cycles,prefill_affected_ns,resident_ns,affected_baseline_verifier_ns,affected_verify_to_commit_ns,stop
+nc-r001,chat,source-007,42,0,0,34,34,0,0,0,0,4493844924,0,0,CAP
+nc-r002,chat,source-007,21,0,0,368,368,0,0,0,0,13481449913,0,0,EOG
+nc-r003,chat,source-007,40,1,0,221,221,1,0,0,0,10411740638,91463236,96675029,CAP
+nc-r004,chat,source-007,50,0,0,32,32,0,0,0,0,5134707836,0,0,CAP
+nc-r005,code,source-007,47,0,0,367,367,0,0,0,0,15701765725,0,0,CAP
+nc-r006,code,source-007,49,0,0,640,640,0,0,0,0,24360593343,0,0,CAP
+nc-r007,code,source-007,42,1,0,432,432,1,0,0,0,17417551048,90791436,92491704,CAP
+nc-r008,math,source-007,37,0,0,55,55,0,0,0,0,4838988093,0,0,CAP
+nc-r009,math,source-007,41,1,0,221,221,1,0,0,0,10521924497,99440359,101141181,CAP
+nc-r010,math,source-007,36,1,0,133,133,1,0,0,0,7177398265,91024322,96210888,CAP
+nc-r011,math,source-007,40,0,0,38,38,0,0,0,0,4537736006,0,0,CAP

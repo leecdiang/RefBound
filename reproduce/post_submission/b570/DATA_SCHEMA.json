@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "scope": "A field allowlist, with no original request identifiers or original-to-anonymous map.",
+  "ordering": "Geometry IDs G01-G18 follow the frozen design list. CSV rows preserve the frozen block and slot order; visit is one-based within a block. No warmup or null-effect geometry is dropped.",
+  "identifiers": "case_id identifies public geometry only; block identifies a repeated time block on the same single tape; visit identifies a measurement or its preceding warmup.",
+  "null_policy": "No missing rows or null timing values are permitted. Booleans are derived from recorded object comparisons; no numerical arrays are exported.",
+  "main_timings.csv": {
+    "columns": [
+      "case_id",
+      "boundary",
+      "query_rows",
+      "rows_to_boundary",
+      "prefix_rows",
+      "block",
+      "visit",
+      "arm",
+      "phase",
+      "append_ms"
+    ],
+    "rows": 384,
+    "arms": [
+      "SIMPLE",
+      "LOCAL"
+    ],
+    "phase": [
+      "warmup",
+      "measure"
+    ]
+  },
+  "strong_timings.csv": {
+    "columns": [
+      "case_id",
+      "boundary",
+      "query_rows",
+      "rows_to_boundary",
+      "prefix_rows",
+      "block",
+      "visit",
+      "arm",
+      "phase",
+      "append_ms"
+    ],
+    "rows": 72,
+    "arms": [
+      "SIMPLE",
+      "LOCAL",
+      "WHOLE_REPACK"
+    ],
+    "phase": [
+      "warmup",
+      "measure"
+    ]
+  },
+  "design.json": {
+    "fields": [
+      "study",
+      "device_class",
+      "backend",
+      "target_model",
+      "context_capacity",
+      "kv_type",
+      "vocabulary_size",
+      "candidate_microbatch_limit",
+      "candidate_outer_batch_limit",
+      "reference",
+      "cases",
+      "arms",
+      "clock",
+      "independent_known_tapes",
+      "complete_time_blocks_per_panel",
+      "warmup",
+      "bootstrap",
+      "point_estimator",
+      "primary_interaction",
+      "limitations"
+    ],
+    "case_fields": [
+      "case_id",
+      "panel",
+      "boundary",
+      "query_rows",
+      "rows_to_boundary",
+      "prefix_rows"
+    ]
+  },
+  "qualifications.json": {
+    "row_fields": [
+      "case_id",
+      "arm",
+      "physical_widths",
+      "physical_heads",
+      "physical_extents",
+      "caller_widths",
+      "requested_mask",
+      "requested_score_rows",
+      "retained_candidate_score_vectors",
+      "two_reference_runs_match",
+      "recorded_bit_qualification",
+      "recorded_cut_qualification",
+      "candidate_score_rows_match_reference",
+      "initial_active_kv_matches_reference",
+      "final_active_kv_matches_reference",
+      "successor_active_kv_matches_reference",
+      "successor_score_matches_reference",
+      "requested_host_score_bytes"
+    ],
+    "rows": 38,
+    "semantics": "Retained receipt-derived Boolean qualification status and physical geometry. Public readers cannot rehash the withheld full-vocabulary or active-state payloads."
+  },
+  "boundary_diagnostics.json": {
+    "row_fields": [
+      "case_id",
+      "arm",
+      "query_row_index",
+      "vocab_values",
+      "recorded_matches_scalar_score",
+      "recorded_initial_active_kv_match",
+      "recorded_final_active_kv_match"
+    ],
+    "rows": 24,
+    "semantics": "One candidate arm and one query row, selected around the extent boundary in a separate diagnostic launch."
+  },
+  "api_diagnostics.json": {
+    "row_fields": [
+      "case_id",
+      "arm",
+      "calls",
+      "physical_widths",
+      "requested_host_score_bytes",
+      "recorded_native_dispatch_crosscheck"
+    ],
+    "rows": 14,
+    "call_names": [
+      "vkCmdCopyBuffer",
+      "vkQueueSubmit",
+      "vkWaitForFences",
+      "vkCmdDispatch"
+    ],
+    "semantics": "Aggregate observed Vulkan API calls inside the native append window; not per-operator elapsed time."
+  },
+  "SOURCE_FINGERPRINTS.json": {
+    "fields": [
+      "source_revision",
+      "objects",
+      "description"
+    ],
+    "object_fields": [
+      "label",
+      "git_blob_sha1",
+      "sha256",
+      "bytes"
+    ],
+    "semantics": "Opaque content identities and semantic labels, without links or source paths."
+  },
+  "EXPECTED.json": {
+    "fields": [
+      "q32_interaction",
+      "q64_LOCAL_over_WHOLE_REPACK",
+      "q65_LOCAL_over_WHOLE_REPACK"
+    ],
+    "summary_fields": [
+      "estimate",
+      "ci95"
+    ]
+  },
+  "excluded": [
+    "natural text",
+    "input or emitted vocabulary IDs",
+    "raw full-vocabulary scores",
+    "model weights",
+    "known tape contents",
+    "host identifiers",
+    "device identifiers",
+    "memory addresses",
+    "original request identifiers",
+    "absolute paths",
+    "private URLs",
+    "full original receipts"
+  ]
+}

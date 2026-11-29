@@ -1,0 +1,228 @@
+[
+  {
+    "case_id": "G01",
+    "arm": "SIMPLE",
+    "calls": {
+      "vkCmdCopyBuffer": 27,
+      "vkQueueSubmit": 228,
+      "vkWaitForFences": 2,
+      "vkCmdDispatch": 862
+    },
+    "physical_widths": [
+      1,
+      31
+    ],
+    "requested_host_score_bytes": 196608,
+    "recorded_native_dispatch_crosscheck": true
+  },
+  {
+    "case_id": "G01",
+    "arm": "LOCAL",
+    "calls": {
+      "vkCmdCopyBuffer": 50,
+      "vkQueueSubmit": 109,
+      "vkWaitForFences": 1,
+      "vkCmdDispatch": 579
+    },
+    "physical_widths": [
+      32
+    ],
+    "requested_host_score_bytes": 196608,
+    "recorded_native_dispatch_crosscheck": true
+  },
+  {
+    "case_id": "G02",
+    "arm": "SIMPLE",
+    "calls": {
+      "vkCmdCopyBuffer": 51,
+      "vkQueueSubmit": 116,
+      "vkWaitForFences": 2,
+      "vkCmdDispatch": 908
+    },
+    "physical_widths": [
+      16,
+      16
+    ],
+    "requested_host_score_bytes": 196608,
+    "recorded_native_dispatch_crosscheck": true
+  },
+  {
+    "case_id": "G02",
+    "arm": "LOCAL",
+    "calls": {
+      "vkCmdCopyBuffer": 50,
+      "vkQueueSubmit": 113,
+      "vkWaitForFences": 1,
+      "vkCmdDispatch": 603
+    },
+    "physical_widths": [
+      32
+    ],
+    "requested_host_score_bytes": 196608,
+    "recorded_native_dispatch_crosscheck": true
+  },
+  {
+    "case_id": "G17",
+    "arm": "SIMPLE",
+    "calls": {
+      "vkCmdCopyBuffer": 52,
+      "vkQueueSubmit": 286,
+      "vkWaitForFences": 3,
+      "vkCmdDispatch": 1311
+    },
+    "physical_widths": [
+      1,
+      31,
+      32
+    ],
+    "requested_host_score_bytes": 196608,
+    "recorded_native_dispatch_crosscheck": true
+  },
+  {
+    "case_id": "G17",
+    "arm": "WHOLE_REPACK",
+    "calls": {
+      "vkCmdCopyBuffer": 52,
+      "vkQueueSubmit": 286,
+      "vkWaitForFences": 3,
+      "vkCmdDispatch": 1311
+    },
+    "physical_widths": [
+      1,
+      32,
+      31
+    ],
+    "requested_host_score_bytes": 196608,
+    "recorded_native_dispatch_crosscheck": true
+  },
+  {
+    "case_id": "G17",
+    "arm": "LOCAL",
+    "calls": {
+      "vkCmdCopyBuffer": 75,
+      "vkQueueSubmit": 168,
+      "vkWaitForFences": 2,
+      "vkCmdDispatch": 1028
+    },
+    "physical_widths": [
+      32,
+      32
+    ],
+    "requested_host_score_bytes": 196608,
+    "recorded_native_dispatch_crosscheck": true
+  },
+  {
+    "case_id": "G18",
+    "arm": "SIMPLE",
+    "calls": {
+      "vkCmdCopyBuffer": 53,
+      "vkQueueSubmit": 294,
+      "vkWaitForFences": 4,
+      "vkCmdDispatch": 1714
+    },
+    "physical_widths": [
+      1,
+      31,
+      32,
+      1
+    ],
+    "requested_host_score_bytes": 196608,
+    "recorded_native_dispatch_crosscheck": true
+  },
+  {
+    "case_id": "G18",
+    "arm": "WHOLE_REPACK",
+    "calls": {
+      "vkCmdCopyBuffer": 52,
+      "vkQueueSubmit": 288,
+      "vkWaitForFences": 3,
+      "vkCmdDispatch": 1311
+    },
+    "physical_widths": [
+      1,
+      32,
+      32
+    ],
+    "requested_host_score_bytes": 196608,
+    "recorded_native_dispatch_crosscheck": true
+  },
+  {
+    "case_id": "G18",
+    "arm": "LOCAL",
+    "calls": {
+      "vkCmdCopyBuffer": 76,
+      "vkQueueSubmit": 176,
+      "vkWaitForFences": 3,
+      "vkCmdDispatch": 1431
+    },
+    "physical_widths": [
+      32,
+      32,
+      1
+    ],
+    "requested_host_score_bytes": 196608,
+    "recorded_native_dispatch_crosscheck": true
+  },
+  {
+    "case_id": "G09",
+    "arm": "SIMPLE",
+    "calls": {
+      "vkCmdCopyBuffer": 27,
+      "vkQueueSubmit": 228,
+      "vkWaitForFences": 2,
+      "vkCmdDispatch": 862
+    },
+    "physical_widths": [
+      1,
+      31
+    ],
+    "requested_host_score_bytes": 196608,
+    "recorded_native_dispatch_crosscheck": true
+  },
+  {
+    "case_id": "G09",
+    "arm": "LOCAL",
+    "calls": {
+      "vkCmdCopyBuffer": 50,
+      "vkQueueSubmit": 109,
+      "vkWaitForFences": 1,
+      "vkCmdDispatch": 579
+    },
+    "physical_widths": [
+      32
+    ],
+    "requested_host_score_bytes": 196608,
+    "recorded_native_dispatch_crosscheck": true
+  },
+  {
+    "case_id": "G10",
+    "arm": "SIMPLE",
+    "calls": {
+      "vkCmdCopyBuffer": 51,
+      "vkQueueSubmit": 116,
+      "vkWaitForFences": 2,
+      "vkCmdDispatch": 908
+    },
+    "physical_widths": [
+      16,
+      16
+    ],
+    "requested_host_score_bytes": 196608,
+    "recorded_native_dispatch_crosscheck": true
+  },
+  {
+    "case_id": "G10",
+    "arm": "LOCAL",
+    "calls": {
+      "vkCmdCopyBuffer": 50,
+      "vkQueueSubmit": 113,
+      "vkWaitForFences": 1,
+      "vkCmdDispatch": 603
+    },
+    "physical_widths": [
+      32
+    ],
+    "requested_host_score_bytes": 196608,
+    "recorded_native_dispatch_crosscheck": true
+  }
+]

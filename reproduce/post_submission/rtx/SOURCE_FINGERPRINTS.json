@@ -1,0 +1,179 @@
+{
+  "format": 1,
+  "sources": [
+    {
+      "study": "publication_census",
+      "fixed_revision": "6e661eb1d814a5f9bf1be41630c8432db103cb76",
+      "inputs": [
+        {
+          "artifact": "frozen_census_design",
+          "sha256": "4f581a2577204155549563fb4b2e7858ae16fb8f87b9b320193afa3ae52d3993"
+        },
+        {
+          "artifact": "exposure_amendment",
+          "sha256": "1def338fd0b7ba6ff3f92f8b71163d84a4b49f2f01830695064abf75a1c2a9c6"
+        },
+        {
+          "artifact": "complete_publication_pair_facts",
+          "sha256": "967efe53ac2ae0df5d8ecd39a12db556aa73e157ebe7b2823ff87d4e3754a0eb"
+        }
+      ]
+    },
+    {
+      "study": "matched_context",
+      "fixed_revision": "6060f9104f5bcbcb3bcfbeee34ba13e522ce71e3",
+      "inputs": [
+        {
+          "artifact": "matched_build_facts",
+          "sha256": "218249911a0c0c46ef00f299773fd81ceca5c6efcfd797803a6e2474ae1f2f22"
+        },
+        {
+          "artifact": "matched_execution_bindings",
+          "sha256": "9acd3a20a1658a36926b872122c3359da537c3f6f95110f03dc5e52aef5c6944"
+        },
+        {
+          "artifact": "matched_pair_ledger_00",
+          "sha256": "bb49c452e964c7545040219241e3fa3f1d89a441f5456925c8007bf9b9fae44d"
+        },
+        {
+          "artifact": "matched_pair_ledger_01",
+          "sha256": "e9df9db7bf04bff384517f277c00ee533c51678b85c3b1ff1e18ad90a98f4e52"
+        },
+        {
+          "artifact": "matched_pair_ledger_02",
+          "sha256": "24d6982f926d933aa7446e22bdd21b2a19fa0c46eebaf4dc970c4bce4e945eeb"
+        },
+        {
+          "artifact": "matched_pair_ledger_03",
+          "sha256": "cb14c4321ea0647baf0746f7b238a5acbceb5be3ab739736dd37ef10edea0176"
+        },
+        {
+          "artifact": "matched_pair_ledger_04",
+          "sha256": "eb3bc72e541223c79ec39fb721603e85e39ae96e2b51c1301f021f55fc5c43ff"
+        },
+        {
+          "artifact": "matched_pair_ledger_05",
+          "sha256": "75579237d0702f5acb55421c6b21168d040bca3eeb90ae4f587913e012b7081f"
+        },
+        {
+          "artifact": "matched_pair_ledger_06",
+          "sha256": "1ab5b99976958278ce31957d8d9e3b18082d64333ce1b749d1d6f18a52a28866"
+        },
+        {
+          "artifact": "matched_pair_ledger_07",
+          "sha256": "70aaf602adde1e516fd04bdca876f01ecff0170d98add0b5f9c782145adee6e1"
+        },
+        {
+          "artifact": "matched_pair_ledger_08",
+          "sha256": "a56df83d28a465f484af2dbae89660a088c239ae62aa8cec6dab311a09e2acf6"
+        },
+        {
+          "artifact": "matched_pair_ledger_09",
+          "sha256": "2cf74905c43f33378f8ad98fbcc7ab85c887414aed14f185ca930cb2d27ff8a1"
+        },
+        {
+          "artifact": "matched_pair_ledger_10",
+          "sha256": "a01e3607e6c4c6d129a0cd8b929e3f7f8a3b53c425f531c02d180ecd8e1207a2"
+        },
+        {
+          "artifact": "matched_pair_ledger_11",
+          "sha256": "26e26c0603890d791604ed55b8415c6a89a6225be9a0bde2f0970bba061f54ab"
+        },
+        {
+          "artifact": "matched_pair_ledger_12",
+          "sha256": "bdbfb2bddfd9688be932a19ba6b5e1071420549e70257572db0f2e6ccf55e6d0"
+        },
+        {
+          "artifact": "matched_pair_ledger_13",
+          "sha256": "76c91430048d4387a3f8e948cf8a443ed7c034b399fec205cf53e6bc7794926a"
+        },
+        {
+          "artifact": "matched_pair_ledger_14",
+          "sha256": "bf261a8dceef90b40fdd13e6d97d513dc4a9b4f19c8fb55d74a2f66029605cb4"
+        },
+        {
+          "artifact": "matched_pair_ledger_15",
+          "sha256": "e0c6e33494ad3c2d3c3c2b3661705529a4245451e3aed329659f39a271306ae1"
+        }
+      ]
+    },
+    {
+      "study": "lowering_timing",
+      "fixed_revision": "9f7bef961930a070bfb90d9e79f668d7ca3b190f",
+      "inputs": [
+        {
+          "artifact": "transaction_timing_records",
+          "sha256": "d126cce7c9c3b848a40d88926986cd155092afde9254432d6cc78c42a3670ad4"
+        },
+        {
+          "artifact": "extension_request_design",
+          "sha256": "31c479d4e46779b0886d76577af93605151b0759ddc1df96407f5a9b276e3389"
+        },
+        {
+          "artifact": "extension_request_timing_records",
+          "sha256": "0ca90fc9219a96de8b7693d7330d096b5c10c37e7533c52a2eff33d3268e3344"
+        },
+        {
+          "artifact": "initial_request_timing_records",
+          "sha256": "391a867ccb3b640786684efe03c734ba0aedfc63c4653a29b22a2e5e64ca5f45"
+        },
+        {
+          "artifact": "initial_request_design",
+          "sha256": "34a69491e0825ef77232724c346b07c787df45a26706a8bea0f9504731d21144"
+        }
+      ]
+    },
+    {
+      "study": "slot_placement",
+      "fixed_revision": "daa1ca6907a1677296fc0ecc4987450434edd4be",
+      "inputs": [
+        {
+          "artifact": "deep_layer_stage_facts",
+          "sha256": "1e3ab57a5b494f71f321abe2a26986d637d791d0894c11f69448ca366910c08b"
+        },
+        {
+          "artifact": "placement_mask_records",
+          "sha256": "9ebbf9c65e81c9f4a68a04c28d670867f70948afd2f392cb08ba87a07e71e142"
+        },
+        {
+          "artifact": "synthetic_native_observations",
+          "sha256": "19b2dc97bd711fb263f2ea9522d96dc5fbb8305662694e0fb2ecf98a904e51d2"
+        },
+        {
+          "artifact": "placement_rule_decisions",
+          "sha256": "526c9997cd592d5f620196c88405fa32a44922ee5432ecb1e918048ac9fb74ed"
+        }
+      ]
+    },
+    {
+      "study": "dual_reference",
+      "fixed_revision": "f62fe39ec28c393c577657bba316a37c725f525f",
+      "inputs": [
+        {
+          "artifact": "gather_q1_owner_facts",
+          "sha256": "dd2b5b0e037aab380aff948c1b9c0a848189ebf1a74a5e559ea290c384a0485b"
+        },
+        {
+          "artifact": "gather_q4_owner_facts",
+          "sha256": "15e49e941447bec31e395245b849bed0eb9c92df93f760733a5188086c680171"
+        },
+        {
+          "artifact": "f16k_reference_owner_facts",
+          "sha256": "7ccaf4c1eb06812ae4e6331c01d7d091256d6381d71505d19779800a0105c6b6"
+        },
+        {
+          "artifact": "f32k_reference_owner_facts",
+          "sha256": "44f8b9ea5f06dae6efacae64cd1775845bd6f4e95bc62914bf7fda2cef4a1c9e"
+        },
+        {
+          "artifact": "physical_q4_owner_facts",
+          "sha256": "8b49512a8e9eccc8e397514da29cb350309172514ecad242b69eec5c0eb5b307"
+        },
+        {
+          "artifact": "live_draft_owner_facts",
+          "sha256": "4d50159a627821b58e60d0bd3f902d3d77de1b961a42b390779573c71dcdb10b"
+        }
+      ]
+    }
+  ]
+}

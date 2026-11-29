@@ -1,0 +1,191 @@
+{
+  "study": "B570 Vulkan boundary partition and whole-graph regrouping",
+  "device_class": "Intel Arc B570",
+  "backend": "Vulkan",
+  "target_model": "SmolLM2-1.7B-Instruct Q8_0",
+  "context_capacity": 4096,
+  "kv_type": "F16 K and V",
+  "vocabulary_size": 49152,
+  "candidate_microbatch_limit": 32,
+  "candidate_outer_batch_limit": 512,
+  "reference": "independent scalar q1 forward; two retained reference executions per geometry",
+  "cases": [
+    {
+      "case_id": "G01",
+      "panel": "main",
+      "boundary": 2048,
+      "query_rows": 32,
+      "rows_to_boundary": 1,
+      "prefix_rows": 2047
+    },
+    {
+      "case_id": "G02",
+      "panel": "main",
+      "boundary": 2048,
+      "query_rows": 32,
+      "rows_to_boundary": 16,
+      "prefix_rows": 2032
+    },
+    {
+      "case_id": "G03",
+      "panel": "main",
+      "boundary": 2048,
+      "query_rows": 32,
+      "rows_to_boundary": 31,
+      "prefix_rows": 2017
+    },
+    {
+      "case_id": "G04",
+      "panel": "main",
+      "boundary": 2048,
+      "query_rows": 32,
+      "rows_to_boundary": 32,
+      "prefix_rows": 2016
+    },
+    {
+      "case_id": "G05",
+      "panel": "main",
+      "boundary": 2048,
+      "query_rows": 4,
+      "rows_to_boundary": 1,
+      "prefix_rows": 2047
+    },
+    {
+      "case_id": "G06",
+      "panel": "main",
+      "boundary": 2048,
+      "query_rows": 4,
+      "rows_to_boundary": 2,
+      "prefix_rows": 2046
+    },
+    {
+      "case_id": "G07",
+      "panel": "main",
+      "boundary": 2048,
+      "query_rows": 4,
+      "rows_to_boundary": 3,
+      "prefix_rows": 2045
+    },
+    {
+      "case_id": "G08",
+      "panel": "main",
+      "boundary": 2048,
+      "query_rows": 4,
+      "rows_to_boundary": 4,
+      "prefix_rows": 2044
+    },
+    {
+      "case_id": "G09",
+      "panel": "main",
+      "boundary": 3072,
+      "query_rows": 32,
+      "rows_to_boundary": 1,
+      "prefix_rows": 3071
+    },
+    {
+      "case_id": "G10",
+      "panel": "main",
+      "boundary": 3072,
+      "query_rows": 32,
+      "rows_to_boundary": 16,
+      "prefix_rows": 3056
+    },
+    {
+      "case_id": "G11",
+      "panel": "main",
+      "boundary": 3072,
+      "query_rows": 32,
+      "rows_to_boundary": 31,
+      "prefix_rows": 3041
+    },
+    {
+      "case_id": "G12",
+      "panel": "main",
+      "boundary": 3072,
+      "query_rows": 32,
+      "rows_to_boundary": 32,
+      "prefix_rows": 3040
+    },
+    {
+      "case_id": "G13",
+      "panel": "main",
+      "boundary": 3072,
+      "query_rows": 4,
+      "rows_to_boundary": 1,
+      "prefix_rows": 3071
+    },
+    {
+      "case_id": "G14",
+      "panel": "main",
+      "boundary": 3072,
+      "query_rows": 4,
+      "rows_to_boundary": 2,
+      "prefix_rows": 3070
+    },
+    {
+      "case_id": "G15",
+      "panel": "main",
+      "boundary": 3072,
+      "query_rows": 4,
+      "rows_to_boundary": 3,
+      "prefix_rows": 3069
+    },
+    {
+      "case_id": "G16",
+      "panel": "main",
+      "boundary": 3072,
+      "query_rows": 4,
+      "rows_to_boundary": 4,
+      "prefix_rows": 3068
+    },
+    {
+      "case_id": "G17",
+      "panel": "strong",
+      "boundary": 2048,
+      "query_rows": 64,
+      "rows_to_boundary": 1,
+      "prefix_rows": 2047
+    },
+    {
+      "case_id": "G18",
+      "panel": "strong",
+      "boundary": 2048,
+      "query_rows": 65,
+      "rows_to_boundary": 1,
+      "prefix_rows": 2047
+    }
+  ],
+  "arms": {
+    "SIMPLE": "Outer chunks of at most 32 rows; the whole graph is additionally split at reference extent boundaries.",
+    "LOCAL": "Outer chunks of at most 32 rows; attention groups keep each row reference extent inside the larger graph.",
+    "WHOLE_REPACK": "Strong control: repack all rows after the extent boundary into whole graphs up to 32 rows."
+  },
+  "clock": "append_ms from phase binding through final synchronization and copying requested score vectors; reset, prefix import, prefill and preparation excluded",
+  "independent_known_tapes": 1,
+  "complete_time_blocks_per_panel": 6,
+  "warmup": "One same-arm, same-state warmup immediately before every measured slot; retained but excluded from estimates.",
+  "bootstrap": {
+    "engine": "Python random.Random.choices",
+    "seed": 324,
+    "draws": 20000,
+    "unit": "complete paired block",
+    "block_order": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interval": "2.5th and 97.5th percentiles with linear interpolation"
+  },
+  "point_estimator": "geometric mean of within-block arm ratios; main q32 interaction equally weights both boundaries in log space",
+  "primary_interaction": "(LOCAL/SIMPLE at 1+31)/(LOCAL/SIMPLE at 16+16)",
+  "limitations": [
+    "Repeated time blocks share one known tape; they are not independent natural requests.",
+    "This clock is not speculative decoding with a real draft and is not user request latency.",
+    "Formal q4 qualification covers all four query rows; q32, q64 and q65 cover only the requested final score row, with full active KV and the successor checked separately.",
+    "Twenty-four boundary score vectors are a separate diagnostic, not all-row formal q32 qualification.",
+    "CPU public replay recalculates statistics and geometry; it does not rerun model arithmetic or rehash withheld numerical payloads."
+  ]
+}

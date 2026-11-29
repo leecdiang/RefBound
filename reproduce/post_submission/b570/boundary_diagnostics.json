@@ -1,0 +1,218 @@
+[
+  {
+    "case_id": "G01",
+    "arm": "SIMPLE",
+    "query_row_index": 0,
+    "vocab_values": 49152,
+    "recorded_matches_scalar_score": true,
+    "recorded_initial_active_kv_match": true,
+    "recorded_final_active_kv_match": true
+  },
+  {
+    "case_id": "G01",
+    "arm": "SIMPLE",
+    "query_row_index": 1,
+    "vocab_values": 49152,
+    "recorded_matches_scalar_score": true,
+    "recorded_initial_active_kv_match": true,
+    "recorded_final_active_kv_match": true
+  },
+  {
+    "case_id": "G01",
+    "arm": "LOCAL",
+    "query_row_index": 0,
+    "vocab_values": 49152,
+    "recorded_matches_scalar_score": true,
+    "recorded_initial_active_kv_match": true,
+    "recorded_final_active_kv_match": true
+  },
+  {
+    "case_id": "G01",
+    "arm": "LOCAL",
+    "query_row_index": 1,
+    "vocab_values": 49152,
+    "recorded_matches_scalar_score": true,
+    "recorded_initial_active_kv_match": true,
+    "recorded_final_active_kv_match": true
+  },
+  {
+    "case_id": "G02",
+    "arm": "SIMPLE",
+    "query_row_index": 15,
+    "vocab_values": 49152,
+    "recorded_matches_scalar_score": true,
+    "recorded_initial_active_kv_match": true,
+    "recorded_final_active_kv_match": true
+  },
+  {
+    "case_id": "G02",
+    "arm": "SIMPLE",
+    "query_row_index": 16,
+    "vocab_values": 49152,
+    "recorded_matches_scalar_score": true,
+    "recorded_initial_active_kv_match": true,
+    "recorded_final_active_kv_match": true
+  },
+  {
+    "case_id": "G02",
+    "arm": "LOCAL",
+    "query_row_index": 15,
+    "vocab_values": 49152,
+    "recorded_matches_scalar_score": true,
+    "recorded_initial_active_kv_match": true,
+    "recorded_final_active_kv_match": true
+  },
+  {
+    "case_id": "G02",
+    "arm": "LOCAL",
+    "query_row_index": 16,
+    "vocab_values": 49152,
+    "recorded_matches_scalar_score": true,
+    "recorded_initial_active_kv_match": true,
+    "recorded_final_active_kv_match": true
+  },
+  {
+    "case_id": "G03",
+    "arm": "SIMPLE",
+    "query_row_index": 30,
+    "vocab_values": 49152,
+    "recorded_matches_scalar_score": true,
+    "recorded_initial_active_kv_match": true,
+    "recorded_final_active_kv_match": true
+  },
+  {
+    "case_id": "G03",
+    "arm": "SIMPLE",
+    "query_row_index": 31,
+    "vocab_values": 49152,
+    "recorded_matches_scalar_score": true,
+    "recorded_initial_active_kv_match": true,
+    "recorded_final_active_kv_match": true
+  },
+  {
+    "case_id": "G03",
+    "arm": "LOCAL",
+    "query_row_index": 30,
+    "vocab_values": 49152,
+    "recorded_matches_scalar_score": true,
+    "recorded_initial_active_kv_match": true,
+    "recorded_final_active_kv_match": true
+  },
+  {
+    "case_id": "G03",
+    "arm": "LOCAL",
+    "query_row_index": 31,
+    "vocab_values": 49152,
+    "recorded_matches_scalar_score": true,
+    "recorded_initial_active_kv_match": true,
+    "recorded_final_active_kv_match": true
+  },
+  {
+    "case_id": "G09",
+    "arm": "SIMPLE",
+    "query_row_index": 0,
+    "vocab_values": 49152,
+    "recorded_matches_scalar_score": true,
+    "recorded_initial_active_kv_match": true,
+    "recorded_final_active_kv_match": true
+  },
+  {
+    "case_id": "G09",
+    "arm": "SIMPLE",
+    "query_row_index": 1,
+    "vocab_values": 49152,
+    "recorded_matches_scalar_score": true,
+    "recorded_initial_active_kv_match": true,
+    "recorded_final_active_kv_match": true
+  },
+  {
+    "case_id": "G09",
+    "arm": "LOCAL",
+    "query_row_index": 0,
+    "vocab_values": 49152,
+    "recorded_matches_scalar_score": true,
+    "recorded_initial_active_kv_match": true,
+    "recorded_final_active_kv_match": true
+  },
+  {
+    "case_id": "G09",
+    "arm": "LOCAL",
+    "query_row_index": 1,
+    "vocab_values": 49152,
+    "recorded_matches_scalar_score": true,
+    "recorded_initial_active_kv_match": true,
+    "recorded_final_active_kv_match": true
+  },
+  {
+    "case_id": "G10",
+    "arm": "SIMPLE",
+    "query_row_index": 15,
+    "vocab_values": 49152,
+    "recorded_matches_scalar_score": true,
+    "recorded_initial_active_kv_match": true,
+    "recorded_final_active_kv_match": true
+  },
+  {
+    "case_id": "G10",
+    "arm": "SIMPLE",
+    "query_row_index": 16,
+    "vocab_values": 49152,
+    "recorded_matches_scalar_score": true,
+    "recorded_initial_active_kv_match": true,
+    "recorded_final_active_kv_match": true
+  },
+  {
+    "case_id": "G10",
+    "arm": "LOCAL",
+    "query_row_index": 15,
+    "vocab_values": 49152,
+    "recorded_matches_scalar_score": true,
+    "recorded_initial_active_kv_match": true,
+    "recorded_final_active_kv_match": true
+  },
+  {
+    "case_id": "G10",
+    "arm": "LOCAL",
+    "query_row_index": 16,
+    "vocab_values": 49152,
+    "recorded_matches_scalar_score": true,
+    "recorded_initial_active_kv_match": true,
+    "recorded_final_active_kv_match": true
+  },
+  {
+    "case_id": "G11",
+    "arm": "SIMPLE",
+    "query_row_index": 30,
+    "vocab_values": 49152,
+    "recorded_matches_scalar_score": true,
+    "recorded_initial_active_kv_match": true,
+    "recorded_final_active_kv_match": true
+  },
+  {
+    "case_id": "G11",
+    "arm": "SIMPLE",
+    "query_row_index": 31,
+    "vocab_values": 49152,
+    "recorded_matches_scalar_score": true,
+    "recorded_initial_active_kv_match": true,
+    "recorded_final_active_kv_match": true
+  },
+  {
+    "case_id": "G11",
+    "arm": "LOCAL",
+    "query_row_index": 30,
+    "vocab_values": 49152,
+    "recorded_matches_scalar_score": true,
+    "recorded_initial_active_kv_match": true,
+    "recorded_final_active_kv_match": true
+  },
+  {
+    "case_id": "G11",
+    "arm": "LOCAL",
+    "query_row_index": 31,
+    "vocab_values": 49152,
+    "recorded_matches_scalar_score": true,
+    "recorded_initial_active_kv_match": true,
+    "recorded_final_active_kv_match": true
+  }
+]

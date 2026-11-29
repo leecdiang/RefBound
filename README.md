@@ -7,6 +7,7 @@
   <a href="#quick-start"><strong>Quick start</strong></a> ·
   <a href="docs/README.md"><strong>Artifact guide</strong></a> ·
   <a href="docs/EVIDENCE_MAP.md"><strong>Evidence map</strong></a> ·
+  <a href="reproduce/post_submission/README.md"><strong>Post-submission experiments</strong></a> ·
   <a href="#citation"><strong>Citation</strong></a>
 </p>
 
@@ -21,7 +22,8 @@ RefBound brings together the P4 numerical core and application frontend, statist
 | You want to… | Start here | What you get |
 | --- | --- | --- |
 | **Inspect the implementation** | [Runtime source](runtime/README.md) | P4 backend and frontend, CPU build, state tests and CUDA build stages |
-| **Check the reported numbers** | [Statistical reconstruction](reproduce/README.md) | Saved A5000/RTX estimates and specified intervals, M1 and historical point estimates |
+| **Check the frozen paper numbers** | [Statistical reconstruction](reproduce/README.md) | Saved A5000/RTX estimates and specified intervals, M1 and historical point estimates |
+| **Check the post-submission experiments** | [New CPU reconstruction](reproduce/post_submission/README.md) | Anonymous A5000, RTX and B570 observations, specified intervals and synthetic arithmetic witnesses |
 | **Edit the figures or paper** | [Paper reconstruction](paper/README.md) | 8 editable figures, 27 native tables and the bundled 33-page manuscript |
 | **Trace a claim to its inputs** | [Evidence map](docs/EVIDENCE_MAP.md) | Paper anchors, released datasets and reconstructed output fields |
 
@@ -72,6 +74,35 @@ These two output directories must be new and outside the repository. The statist
 The public runtime contains the P4 application frontend; the later LOCAL diagnostic frontend has its own implementation and qualification records. CUDA execution requires the deployment-specific build and numerical checks described in [CUDA_BUILD.md](runtime/CUDA_BUILD.md). Statistics and graphics reconstruct saved measurements; model weights, original prompts and full numerical-state captures are outside this distribution.
 
 > **Bundled manuscript.** `paper/build.py` targets the frozen **33-page** artifact manuscript, with **8 figures and 27 tables**. The [arXiv record](https://arxiv.org/abs/2610.03228) is the public paper entry point. Updating repository documentation does not change either manuscript.
+
+## Post-submission experiments
+
+The [post-submission entry point](reproduce/post_submission/README.md) reconstructs
+later results from anonymous per-unit records. It has its own input manifest and
+CPU runner:
+
+```sh
+python3 reproduce/post_submission/reproduce.py
+python3 reproduce/post_submission/check_public.py
+```
+
+The RTX census asks how often the two execution modes issued different tokens in
+the recorded cohort. Its companion matched-build panel asks whether a shared
+context still changes output when the executable and context configuration are
+held fixed. Their samples overlap; each retains its own denominator. The A5000
+panels separate first-layer prediction, end-to-end qualification and paired timing.
+The B570 panel retains both physical splits, the boundary interaction and the
+64/65-row whole-graph controls, including the reversal in direction.
+
+These commands reconstruct public statistics and the included synthetic witnesses.
+They do not execute a model or requalify a CUDA/Vulkan kernel. See the component
+[scope and comparison table](reproduce/post_submission/README.md) for each result's
+reference, clock, unit and reproduction level.
+
+The frozen `paper/` package and original statistics remain those of public commit
+[`de2192a57149150f4fea6811db2c3e8781563e2c`](https://github.com/leecdiang/RefBound/tree/de2192a57149150f4fea6811db2c3e8781563e2c).
+Its 33-page, 8-figure, 27-table build is a separate workflow. This update does not
+replace the paper or create a formal release.
 
 ## Documentation and contributions
 

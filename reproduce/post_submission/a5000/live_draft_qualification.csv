@@ -1,0 +1,16 @@
+root,arm,pass,score_rows,state_equal,selection_equal,seed_equal,input_equal,source_id
+live-r002,private-q1,1,773,1,1,1,1,source-036
+live-r002,private-q4,1,773,1,1,1,1,source-036
+live-r002,collect-q1,1,773,1,1,1,1,source-036
+live-r002,collect-q4,1,773,1,1,1,1,source-036
+live-r002,direct-q4,1,773,1,1,1,1,source-036
+live-r003,private-q1,1,773,1,1,1,1,source-036
+live-r003,private-q4,1,773,1,1,1,1,source-036
+live-r003,collect-q1,1,773,1,1,1,1,source-036
+live-r003,collect-q4,1,773,1,1,1,1,source-036
+live-r003,direct-q4,1,773,1,1,1,1,source-036
+live-r001,private-q1,1,773,1,1,1,1,source-036
+live-r001,private-q4,1,773,1,1,1,1,source-036
+live-r001,collect-q1,1,773,1,1,1,1,source-036
+live-r001,collect-q4,1,773,1,1,1,1,source-036
+live-r001,direct-q4,1,773,1,1,1,1,source-036
