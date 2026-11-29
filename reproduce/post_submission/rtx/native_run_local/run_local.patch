@@ -1,0 +1,263 @@
+--- a/source/src/llama-context.cpp
++++ b/source/src/llama-context.cpp
+@@ -15,6 +15,12 @@
+ #include "llama.h"
+ 
+ #include <algorithm>
++
++static thread_local int hs323_last_nodes = 0;
++extern "C" __declspec(dllexport) int hs323_graph_nodes() {
++    return hs323_last_nodes;
++}
++
+ #include <cinttypes>
+ #include <cmath>
+ #include <cstring>
+@@ -1886,6 +1892,7 @@
+         //LLAMA_LOG_INFO("graph set inputs time: %.3f ms\n", (ggml_time_us() - t_start_us)/1000.0);
+     }
+ 
++    hs323_last_nodes = ggml_graph_n_nodes(res->get_gf());
+     const auto status = graph_compute(res->get_gf(), ubatch.n_tokens > 1);
+     if (status != GGML_STATUS_SUCCESS) {
+         LLAMA_LOG_ERROR("%s: failed to compute graph, compute status: %d\n", __func__, status);
+--- a/source/src/llama-graph.cpp
++++ b/source/src/llama-graph.cpp
+@@ -1,4 +1,6 @@
+-namespace { static int hs_sd_current_arm(); }
++namespace {
++static int hs_sd_current_arm();
++}
+ extern "C" __declspec(dllexport) int hs_sd_native_draft_capability() { return 1; }
+ #ifndef NOMINMAX
+ #define NOMINMAX
+@@ -33,6 +35,20 @@
+ #include <sstream>
+ #include <string>
+ #include <unordered_set>
++
++namespace {
++thread_local int hs323_lowering = 0; // 0: ROW-CROP, 1: RUN-LOCAL
++thread_local uint64_t hs323_lowering_rejections = 0;
++}
++
++extern "C" __declspec(dllexport) void hs323_set_lowering(int policy) {
++    GGML_ASSERT(policy == 0 || policy == 1);
++    hs323_lowering = policy;
++}
++
++extern "C" __declspec(dllexport) uint64_t hs323_lowering_guard_rejections() {
++    return hs323_lowering_rejections;
++}
+ 
+ // dedup helpers
+ 
+@@ -3167,17 +3183,49 @@
+         GGML_ASSERT(n_stream == 1 && q->ne[1] == ubatch.n_tokens && ubatch.pos);
+         if (!v_trans) v = ggml_cont(ctx0, ggml_transpose(ctx0, v));
+         ggml_tensor * joined = nullptr;
+-        for (int64_t i = 0; i < q->ne[1]; ++i) {
+-            const int64_t extent = std::min<int64_t>(k->ne[1], GGML_PAD(ubatch.pos[i] + 1, 256));
+-            auto * qi = ggml_view_4d(ctx0, q, q->ne[0], 1, q->ne[2], 1, q->nb[1], q->nb[2], q->nb[3], i*q->nb[1]);
++        const auto extent_at = [&](int64_t row) {
++            return std::min<int64_t>(k->ne[1], GGML_PAD(ubatch.pos[row] + 1, 256));
++        };
++        if (hs323_lowering == 1) {
++            GGML_ASSERT(q->ne[1] <= 4 && cparams.causal_attn && ubatch.n_seqs_unq == 1);
++            GGML_ASSERT(q->type == GGML_TYPE_F32 && k->type == GGML_TYPE_F16 && v->type == GGML_TYPE_F16);
++            GGML_ASSERT(kq_mask->type == GGML_TYPE_F32 && ggml_is_contiguous(kq_mask));
++            GGML_ASSERT(kq_mask->ne[0] == k->ne[1] && kq_mask->ne[1] == q->ne[1] &&
++                        kq_mask->ne[2] == 1 && kq_mask->ne[3] == 1);
++            GGML_ASSERT(q->nb[0] == sizeof(float) && k->nb[0] == sizeof(uint16_t) &&
++                        v->nb[0] == sizeof(uint16_t));
++            for (int64_t row = 1; row < q->ne[1]; ++row) {
++                GGML_ASSERT(ubatch.pos[row] == ubatch.pos[0] + row);
++            }
++        }
++        for (int64_t i = 0; i < q->ne[1];) {
++            const int64_t extent = extent_at(i);
++            int64_t width = 1;
++            if (hs323_lowering == 1) {
++                while (i + width < q->ne[1] && extent_at(i + width) == extent) {
++                    ++width;
++                }
++            }
++            // Each sample is one query. Keep each matmul's column dimension at
++            // one so CUDA uses the scalar reduction even when a run is grouped.
++            auto * qi = ggml_view_4d(ctx0, q, q->ne[0], 1, q->ne[2], width, q->nb[1], q->nb[2],
++                                      width == 1 ? q->nb[3] : q->nb[1], i*q->nb[1]);
+             auto * ki = ggml_view_4d(ctx0, k, k->ne[0], extent, k->ne[2], 1, k->nb[1], k->nb[2], k->nb[3], 0);
+             auto * vi = ggml_view_4d(ctx0, v, extent, v->ne[1], v->ne[2], 1, v->nb[1], v->nb[2], v->nb[3], 0);
+-            auto * mi = ggml_cont(ctx0, ggml_view_2d(ctx0, kq_mask, extent, 1, kq_mask->nb[1], i*kq_mask->nb[1]));
++            auto * mask_rows = ggml_view_2d(ctx0, kq_mask, extent, width, kq_mask->nb[1], i*kq_mask->nb[1]);
++            auto * mi = ggml_cont(ctx0, mask_rows);
++            if (width > 1) {
++                mi = ggml_reshape_4d(ctx0, mi, extent, 1, 1, width);
++            }
+             auto * score = ggml_mul_mat(ctx0, ki, qi);
+             ggml_prec_set_acc(score, GGML_PREC_BF16);
+             auto * prob = ggml_soft_max_ext(ctx0, score, mi, kq_scale, hparams.f_max_alibi_bias);
+             auto * value = ggml_mul_mat(ctx0, vi, prob);
++            if (width > 1) {
++                value = ggml_permute(ctx0, value, 0, 3, 2, 1);
++            }
+             joined = joined ? ggml_concat(ctx0, joined, value, 1) : value;
++            i += width;
+         }
+         cur = ggml_permute(ctx0, joined, 0, 2, 1, 3);
+         cur = ggml_cont_2d(ctx0, cur, cur->ne[0]*cur->ne[1], cur->ne[2]*cur->ne[3]);
+@@ -3380,18 +3428,49 @@
+     hs_sd_last_arm = hs_sd_current_arm();
+     return result;
+ }
++static std::vector<int8_t> hs323_output_roles(const llama_ubatch & ub) {
++    if (!ub.output) {
++        return {};
++    }
++    return std::vector<int8_t>(ub.output, ub.output + ub.n_tokens);
++}
++
++static bool hs323_compatible_batch(const llama_ubatch & ub, const llama_cparams & cp) {
++    if (!cp.causal_attn || cp.flash_attn || !ub.pos || ub.n_seqs_unq != 1 || ub.n_tokens > 4) {
++        return false;
++    }
++    for (uint32_t i = 1; i < ub.n_tokens; ++i) {
++        if (ub.pos[i] != ub.pos[0] + int(i)) {
++            return false;
++        }
++    }
++    return true;
++}
++
+ class hs_sd_view_identity final : public llm_graph_input_i {
+     const int arm;
++    const int lowering;
++    const bool compatible_batch;
++    const std::vector<int8_t> roles;
+     const std::vector<int64_t> extents;
+ public:
+-    hs_sd_view_identity(const llama_ubatch & ub, const llama_memory_context_i * mem)
+-        : arm(hs_sd_current_arm()), extents(hs_sd_extents(ub, mem)) { ++hs_sd_audit[0]; }
++    hs_sd_view_identity(const llama_ubatch & ub, const llama_memory_context_i * mem, const llama_cparams & cp)
++        : arm(hs_sd_current_arm()), lowering(hs323_lowering),
++          compatible_batch(hs323_compatible_batch(ub, cp)), roles(hs323_output_roles(ub)),
++          extents(hs_sd_extents(ub, mem)) { ++hs_sd_audit[0]; }
+     void set_input(const llama_ubatch *) override {}
+     bool can_reuse(const llm_graph_params & p) override {
+         const int next_arm = hs_sd_current_arm();
+         const auto next_extents = hs_sd_extents(p.ubatch, p.mctx);
+         if (arm != next_arm) { ++hs_sd_audit[1]; return false; }
+         if (extents != next_extents) { ++hs_sd_audit[2]; return false; }
++        if (lowering != hs323_lowering) { ++hs323_lowering_rejections; return false; }
++        if (compatible_batch != hs323_compatible_batch(p.ubatch, p.cparams) ||
++            roles != hs323_output_roles(p.ubatch)) {
++            return false;
++        }
++        // The normal KV input also guards mask layout; tensor strides derive
++        // from the fixed model/context and that layout.
+         ++hs_sd_audit[3];
+         return true;
+     }
+@@ -3408,7 +3487,7 @@
+     const auto * mctx_cur = static_cast<const llama_kv_cache_context *>(mctx);
+ 
+     auto inp = build_attn_inp_kv_impl(ctx0, ubatch, hparams, cparams, mctx_cur);
+-    res->add_input(std::make_unique<hs_sd_view_identity>(ubatch, mctx));
++    res->add_input(std::make_unique<hs_sd_view_identity>(ubatch, mctx, cparams));
+ 
+     return (llm_graph_input_attn_kv *) res->add_input(std::move(inp));
+ }
+--- a/worker/worker.cpp
++++ b/worker/worker.cpp
+@@ -6,6 +6,8 @@
+ #include <memory>
+ 
+ using SetArm=void (*)(int);
++using SetLowering = void (*)(int);
++static SetLowering set_lowering = nullptr;
+ using Audit=int (*)(uint64_t*,int64_t*,int,int*);
+ static SetArm set_arm=nullptr;
+ static Audit audit=nullptr;
+@@ -135,8 +137,15 @@
+             }
+         }
+         std::vector<int> inputs={seed};inputs.insert(inputs.end(),proposals.begin(),proposals.end());int q=int(inputs.size());
++        double verify_seconds = 0;
+         if(replay){owned.clear();for(int row=0;row<q;++row){auto one=call(target,{inputs[row]},base+row,false,"target_verify_s","verify/"+std::to_string(cycle),row);owned.push_back(std::move(one[0]));}}
+-        else owned=call(target,inputs,base,true,"target_verify_s","verify/"+std::to_string(cycle));
++        else {
++            if (set_lowering) set_lowering(spec.value("run_local", false) && q > 1);
++            auto verify_begin = Clock::now();
++            owned=call(target,inputs,base,true,"target_verify_s","verify/"+std::to_string(cycle));
++            verify_seconds = elapsed(verify_begin);
++            if (set_lowering) set_lowering(0);
++        }
+         std::vector<int> predictions;Selection selected;
+         costs.measure("decision_commit_s",[&]{for(auto & row:owned)predictions.push_back(greedy(row));selected=select_cycle(proposals,predictions,base,remaining,is_eog);
+             decisions.insert(decisions.end(),selected.emitted.begin(),selected.emitted.end());keep_frontier(owned[selected.frontier]);pending=decisions.back();base=selected.keep;eog=is_eog(pending);done=eog||decisions.size()==128;
+@@ -157,7 +166,7 @@
+         // The previous base is P+old_G-1, including accepted-terminal trim.
+         entry["base"]=P+int(decisions.size())-int(selected.emitted.size())-1;
+         if(replay)need(entry==replay_rows[cycle],"R recomputed transaction differs from candidate");
+-        transactions.push_back(entry);if(!replay)geometry.push_back({{"cycle",cycle},{"positions_begin",entry["base"]},{"width",q},{"extent_vector",target.physical_extents}});
++        transactions.push_back(entry);if(!replay)geometry.push_back({{"cycle",cycle},{"positions_begin",entry["base"]},{"width",q},{"extent_vector",target.physical_extents},{"verify_and_own_s",verify_seconds}});
+         ++widths[q];accepted+=selected.accepted;proposed+=int(proposals.size());rejections+=selected.rejected;bonus+=selected.branch=="bonus";tail+=selected.branch=="tail";++cycle;
+         cap.checkpoint(target,draft_active?pool_draft:nullptr,int(decisions.size()),pending,base);
+     }
+@@ -201,6 +210,8 @@
+     return result;
+ }
+ 
++#include "transaction.inc"
++
+ static void fixtures(){
+     auto eog=[](int t){return t==99;};int checked=0;
+     for(int reject=0;reject<3;++reject){std::vector<int> p={10,11,12},d=p;d.push_back(13);d[reject]=20;auto s=select_cycle(p,d,765,10,eog);need(s.rejected && s.accepted==reject && s.frontier==reject && s.keep==766+reject,"reject fixture");++checked;}
+@@ -240,13 +251,46 @@
+         if(!reference){auto h=GetModuleHandleA("ggml-cuda.dll");set_arm=(SetArm)GetProcAddress(h,"hs248_set_arm");audit=(Audit)GetProcAddress(GetModuleHandleA("llama.dll"),"hs_sd_graph_audit");need(set_arm && audit,"candidate APIs");
+             pack4_audit=(Pack4Audit)GetProcAddress(h,"hs_sd_pack4_audit");need(!options.target_pack4||pack4_audit,"pack4 audit API missing");
+             if(options.native_draft()){using Capability=int(*)();auto native=(Capability)GetProcAddress(GetModuleHandleA("llama.dll"),"hs_sd_native_draft_capability");need(native&&native()==1,"native-draft runtime patch missing");}
+-            arm(1);dm=llama_model_load_from_file(argv[2],mp);need(dm,"draft load");}
++            auto llama = GetModuleHandleA("llama.dll");
++            set_lowering = (SetLowering)GetProcAddress(llama, "hs323_set_lowering");
++            lowering_rejections = (LoweringRejections)GetProcAddress(llama, "hs323_lowering_guard_rejections");
++            graph_nodes = (GraphNodes)GetProcAddress(llama, "hs323_graph_nodes");
++            need(set_lowering && lowering_rejections && graph_nodes, "RTX lowering APIs");
++            if (std::string(argv[2]) != "-") {
++                arm(1);
++                dm=llama_model_load_from_file(argv[2],mp);need(dm,"draft load");
++            }
++        }
+         auto load_end=Clock::now();target=std::make_unique<Context>(tm,reference,false);if(dm)draft=std::make_unique<Context>(dm,false,true);
+         log<<json({{"event","loaded"},{"draft_profile",options.draft_profile},{"frontend_profile",options.frontend_profile},{"host_fix","need-literal-v1"},{"target_pack4_requested",options.target_pack4},{"unused_draft_logits",options.unused_draft_logits},{"pack4_audit_available",bool(pack4_audit)},{"reference",reference},{"gpu",ggml_backend_dev_description(gpu)},{"model_load_s",elapsed(load_start,load_end)},{"context_setup_s",elapsed(load_end)},
+             {"target_ubatch",llama_n_ubatch(target->c)},{"target_outputs_reserve",reference?1:32},{"draft_ubatch",draft?json(llama_n_ubatch(draft->c)):json(nullptr)},{"vocab",target->vocab}}).dump()<<'\n';log.flush();
+         std::string line;while(std::getline(std::cin,line)){
+             if(line.empty())continue;auto spec=json::parse(line);if(spec.value("command","")=="stop")break;
+             std::string id=spec.at("request_id");need(id.find_first_of("/\\:")==std::string::npos && id.find("..") == std::string::npos,"request ID path");
++            const auto command = spec.value("command", "");
++            if (command == "tokenize") {
++                std::cout << json({{"event","tokenize"},{"tokens",tokenize(*target,spec.at("text"))}}).dump() << std::endl;
++                continue;
++            }
++            if (command == "transaction") {
++                const fs::path out = spec.at("request_dir").get<std::string>();
++                need(fs::is_directory(out), "transaction output directory");
++                json result;
++#ifdef HS323_CUPTI
++                hs_capture::Session session(out);
++                {
++                    hs_capture::Scope scope("request", id);
++                    result = transaction(*target, reference, spec, out);
++                }
++                session.finish(true);
++                result["transaction_ms"] = nullptr;
++#else
++                result = transaction(*target, reference, spec, out);
++#endif
++                write_json(out/"transaction.json", result);
++                std::cout << json({{"event","complete"},{"request_id",id}}).dump() << std::endl;
++                continue;
++            }
+             std::string a=spec.at("arm");need(reference?(a=="R_TO"||a=="R_TRACE"):(a=="TO_U"||a=="TO_C"||a=="SD_U"||a=="SD_C"),"arm/API binding");
+             fs::path dir=spec.at("request_dir").get<std::string>();need(fs::is_directory(dir),"request directory");
+             log<<json({{"event","request_start"},{"request_id",id}}).dump()<<'\n';log.flush();

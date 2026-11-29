@@ -1,0 +1,182 @@
+[
+  {
+    "case": "two-opposite-component",
+    "extents": [
+      768,
+      1024
+    ],
+    "operands": [
+      {
+        "slot": 382,
+        "p_bits": "3f000000",
+        "v_bits": "40000000"
+      },
+      {
+        "slot": 767,
+        "p_bits": "3f000000",
+        "v_bits": "3a800000"
+      }
+    ],
+    "expected_words": {
+      "f16": [
+        "3f801000",
+        "3f801000"
+      ],
+      "f32-fused": [
+        "3f801000",
+        "3f801000"
+      ],
+      "f32-unfused": [
+        "3f801000",
+        "3f801000"
+      ]
+    },
+    "source_id": "source-041"
+  },
+  {
+    "case": "two-same-component",
+    "extents": [
+      768,
+      1024
+    ],
+    "operands": [
+      {
+        "slot": 383,
+        "p_bits": "3f000000",
+        "v_bits": "40000000"
+      },
+      {
+        "slot": 767,
+        "p_bits": "3f000000",
+        "v_bits": "3a800000"
+      }
+    ],
+    "expected_words": {
+      "f16": [
+        "3f800000",
+        "3f801000"
+      ],
+      "f32-fused": [
+        "3f801000",
+        "3f801000"
+      ],
+      "f32-unfused": [
+        "3f801000",
+        "3f801000"
+      ]
+    },
+    "source_id": "source-041"
+  },
+  {
+    "case": "two-fma-rounding",
+    "extents": [
+      768,
+      1024
+    ],
+    "operands": [
+      {
+        "slot": 382,
+        "p_bits": "3e800000",
+        "v_bits": "40400000"
+      },
+      {
+        "slot": 767,
+        "p_bits": "3f400000",
+        "v_bits": "bf7fffff"
+      }
+    ],
+    "expected_words": {
+      "f16": [
+        "00000000",
+        "00000000"
+      ],
+      "f32-fused": [
+        "33400000",
+        "33800000"
+      ],
+      "f32-unfused": [
+        "33800000",
+        "33800000"
+      ]
+    },
+    "source_id": "source-041"
+  },
+  {
+    "case": "two-equivalent-tree",
+    "extents": [
+      768,
+      1024
+    ],
+    "operands": [
+      {
+        "slot": 381,
+        "p_bits": "3f000000",
+        "v_bits": "40000000"
+      },
+      {
+        "slot": 767,
+        "p_bits": "3f000000",
+        "v_bits": "3a800000"
+      }
+    ],
+    "expected_words": {
+      "f16": [
+        "3f801000",
+        "3f801000"
+      ],
+      "f32-fused": [
+        "3f801000",
+        "3f801000"
+      ],
+      "f32-unfused": [
+        "3f801000",
+        "3f801000"
+      ]
+    },
+    "source_id": "source-041"
+  },
+  {
+    "case": "four-association",
+    "extents": [
+      768,
+      1024
+    ],
+    "operands": [
+      {
+        "slot": 0,
+        "p_bits": "3e800000",
+        "v_bits": "40800000"
+      },
+      {
+        "slot": 128,
+        "p_bits": "3e800000",
+        "v_bits": "c0800000"
+      },
+      {
+        "slot": 384,
+        "p_bits": "3e800000",
+        "v_bits": "34800000"
+      },
+      {
+        "slot": 767,
+        "p_bits": "3e800000",
+        "v_bits": "00000000"
+      }
+    ],
+    "expected_words": {
+      "f16": [
+        "00000000",
+        "33800000"
+      ],
+      "f32-fused": [
+        "00000000",
+        "33800000"
+      ],
+      "f32-unfused": [
+        "00000000",
+        "33800000"
+      ]
+    },
+    "source_id": "source-041"
+  }
+]

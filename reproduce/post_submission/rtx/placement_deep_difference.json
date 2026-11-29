@@ -1,0 +1,53 @@
+{
+  "layout": "l07",
+  "first_layer": 11,
+  "earlier_layers_equal": 11,
+  "unified_reference_pass": false,
+  "pv_repaired_reference_pass": true,
+  "rows": [
+    {
+      "row": 0,
+      "first_stage": "PV",
+      "different_words": {
+        "QK": 0,
+        "softmax": 0,
+        "PV": 1
+      },
+      "same_visible_v": true,
+      "same_visible_probability": true
+    },
+    {
+      "row": 1,
+      "first_stage": null,
+      "different_words": {
+        "QK": 0,
+        "softmax": 0,
+        "PV": 0
+      },
+      "same_visible_v": true,
+      "same_visible_probability": true
+    },
+    {
+      "row": 2,
+      "first_stage": null,
+      "different_words": {
+        "QK": 0,
+        "softmax": 0,
+        "PV": 0
+      },
+      "same_visible_v": true,
+      "same_visible_probability": true
+    },
+    {
+      "row": 3,
+      "first_stage": null,
+      "different_words": {
+        "QK": 0,
+        "softmax": 0,
+        "PV": 0
+      },
+      "same_visible_v": true,
+      "same_visible_probability": true
+    }
+  ]
+}

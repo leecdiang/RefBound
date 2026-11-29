@@ -1,0 +1,162 @@
+[
+  {
+    "witness": "382",
+    "extent": 768,
+    "masked_value": 1.0,
+    "masked_probability_bits": "00000000",
+    "output_binary32": "3f801000",
+    "uniform_output": true,
+    "bit_exact": true,
+    "stock_dispatch": true
+  },
+  {
+    "witness": "382",
+    "extent": 768,
+    "masked_value": -7.0,
+    "masked_probability_bits": "00000000",
+    "output_binary32": "3f801000",
+    "uniform_output": true,
+    "bit_exact": true,
+    "stock_dispatch": true
+  },
+  {
+    "witness": "382",
+    "extent": 1024,
+    "masked_value": 1.0,
+    "masked_probability_bits": "00000000",
+    "output_binary32": "3f801000",
+    "uniform_output": true,
+    "bit_exact": true,
+    "stock_dispatch": true
+  },
+  {
+    "witness": "382",
+    "extent": 1024,
+    "masked_value": -7.0,
+    "masked_probability_bits": "00000000",
+    "output_binary32": "3f801000",
+    "uniform_output": true,
+    "bit_exact": true,
+    "stock_dispatch": true
+  },
+  {
+    "witness": "383",
+    "extent": 768,
+    "masked_value": 1.0,
+    "masked_probability_bits": "00000000",
+    "output_binary32": "3f800000",
+    "uniform_output": true,
+    "bit_exact": true,
+    "stock_dispatch": true
+  },
+  {
+    "witness": "383",
+    "extent": 768,
+    "masked_value": -7.0,
+    "masked_probability_bits": "00000000",
+    "output_binary32": "3f800000",
+    "uniform_output": true,
+    "bit_exact": true,
+    "stock_dispatch": true
+  },
+  {
+    "witness": "383",
+    "extent": 1024,
+    "masked_value": 1.0,
+    "masked_probability_bits": "00000000",
+    "output_binary32": "3f801000",
+    "uniform_output": true,
+    "bit_exact": true,
+    "stock_dispatch": true
+  },
+  {
+    "witness": "383",
+    "extent": 1024,
+    "masked_value": -7.0,
+    "masked_probability_bits": "00000000",
+    "output_binary32": "3f801000",
+    "uniform_output": true,
+    "bit_exact": true,
+    "stock_dispatch": true
+  },
+  {
+    "witness": "1312",
+    "extent": 1792,
+    "masked_value": 1.0,
+    "masked_probability_bits": "00000000",
+    "output_binary32": "3e000000",
+    "uniform_output": true,
+    "bit_exact": true,
+    "stock_dispatch": true
+  },
+  {
+    "witness": "1312",
+    "extent": 1792,
+    "masked_value": -7.0,
+    "masked_probability_bits": "00000000",
+    "output_binary32": "3e000000",
+    "uniform_output": true,
+    "bit_exact": true,
+    "stock_dispatch": true
+  },
+  {
+    "witness": "1312",
+    "extent": 2048,
+    "masked_value": 1.0,
+    "masked_probability_bits": "00000000",
+    "output_binary32": "3e001000",
+    "uniform_output": true,
+    "bit_exact": true,
+    "stock_dispatch": true
+  },
+  {
+    "witness": "1312",
+    "extent": 2048,
+    "masked_value": -7.0,
+    "masked_probability_bits": "00000000",
+    "output_binary32": "3e001000",
+    "uniform_output": true,
+    "bit_exact": true,
+    "stock_dispatch": true
+  },
+  {
+    "witness": "1280",
+    "extent": 1792,
+    "masked_value": 1.0,
+    "masked_probability_bits": "00000000",
+    "output_binary32": "00000000",
+    "uniform_output": true,
+    "bit_exact": true,
+    "stock_dispatch": true
+  },
+  {
+    "witness": "1280",
+    "extent": 1792,
+    "masked_value": -7.0,
+    "masked_probability_bits": "00000000",
+    "output_binary32": "00000000",
+    "uniform_output": true,
+    "bit_exact": true,
+    "stock_dispatch": true
+  },
+  {
+    "witness": "1280",
+    "extent": 2048,
+    "masked_value": 1.0,
+    "masked_probability_bits": "00000000",
+    "output_binary32": "39000000",
+    "uniform_output": true,
+    "bit_exact": true,
+    "stock_dispatch": true
+  },
+  {
+    "witness": "1280",
+    "extent": 2048,
+    "masked_value": -7.0,
+    "masked_probability_bits": "00000000",
+    "output_binary32": "39000000",
+    "uniform_output": true,
+    "bit_exact": true,
+    "stock_dispatch": true
+  }
+]

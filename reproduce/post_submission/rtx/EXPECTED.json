@@ -1,0 +1,284 @@
+{
+  "census": {
+    "primary": {
+      "ordinary": {
+        "pairs": 90,
+        "requests": 180,
+        "pair_forks": 46,
+        "request_forks": 51,
+        "pair_exact_95": [
+          0.403458132715541,
+          0.6180125137474135
+        ],
+        "request_pair_bootstrap_95": [
+          0.22222222222222218,
+          0.34444444444444444
+        ]
+      },
+      "long_short": {
+        "pairs": 28,
+        "requests": 56,
+        "pair_forks": 18,
+        "request_forks": 21,
+        "pair_exact_95": [
+          0.44065031274666644,
+          0.8135933399995545
+        ],
+        "request_pair_bootstrap_95": [
+          0.2674107142857143,
+          0.5
+        ]
+      }
+    },
+    "original_cohort": {
+      "ordinary": {
+        "pairs": 134,
+        "pair_forks": 63
+      },
+      "long_short": {
+        "pairs": 32,
+        "pair_forks": 22
+      }
+    },
+    "exposed": {
+      "ordinary": {
+        "pairs": 44,
+        "pair_forks": 17
+      },
+      "long_short": {
+        "pairs": 4,
+        "pair_forks": 4
+      }
+    },
+    "pooled_descriptive": {
+      "pairs": 118,
+      "pair_forks": 64,
+      "request_forks": 72
+    },
+    "q4_revised_blind": {
+      "ordinary": {
+        "selected_pairs": 7,
+        "executed_pairs": 7,
+        "both_owners_executed_q4_pairs": 7,
+        "publication_equal_pairs": 7,
+        "score_equal_pairs": 7
+      },
+      "long_short": {
+        "selected_pairs": 7,
+        "executed_pairs": 7,
+        "both_owners_executed_q4_pairs": 7,
+        "publication_equal_pairs": 7,
+        "score_equal_pairs": 7
+      }
+    },
+    "q4_original_blind": {
+      "ordinary": {
+        "selected_pairs": 8
+      },
+      "long_short": {
+        "selected_pairs": 8
+      }
+    },
+    "q4_posthoc_primary_forks": {
+      "selected_pairs": 64,
+      "executed_pairs": 64,
+      "both_owners_executed_q4_pairs": 64,
+      "publication_equal_pairs": 64,
+      "score_equal_pairs": 64
+    }
+  },
+  "matched_context": {
+    "all": {
+      "pairs": 16,
+      "requests": 32,
+      "pair_forks": 10,
+      "request_forks": 12,
+      "zero_fork_pairs": 6,
+      "zero_fork_requests": 20
+    },
+    "unexposed_original_blind": {
+      "pairs": 14,
+      "pair_forks": 9
+    },
+    "exposed": {
+      "pairs": 2,
+      "pair_forks": 1,
+      "request_forks": 2
+    },
+    "checks": {
+      "private_repeat_equal": 16,
+      "shared_repeat_equal": 16,
+      "private_old_reference_equal": 16,
+      "shared_old_reference_equal": 16,
+      "old_shared_schedule_slots_match": 16
+    },
+    "old_first_positions_match_pairs": 16,
+    "first_forks_before_cross_owner_reuse": 11,
+    "first_forks": 12,
+    "arithmetic": {
+      "prefill": {
+        "rows": 9468,
+        "score_changes": 8867,
+        "argmax_changes": 116
+      },
+      "generation": {
+        "rows": 1301,
+        "score_changes": 1301,
+        "argmax_changes": 12
+      }
+    }
+  },
+  "timing": {
+    "request_initial": {
+      "saved_pct": 2.426547274473015,
+      "crossed_95_pct": [
+        0.5003848850397111,
+        4.301303591759992
+      ]
+    },
+    "request_extension": {
+      "saved_pct": 2.0181206208722284,
+      "crossed_95_pct": [
+        1.2752726039719595,
+        2.7025253399806646
+      ]
+    },
+    "request_combined": {
+      "independent_inputs": 136,
+      "paired_observations": 400,
+      "first_weight": 0.257567915949188,
+      "saved_pct": 2.1234813980266716,
+      "crossed_95_pct": [
+        1.385830158780121,
+        2.8283672977777687
+      ]
+    },
+    "fixed_transaction": {
+      "253": [
+        {
+          "saved_pct": 12.070130243548245,
+          "crossed_95_pct": [
+            10.030254114048264,
+            14.28361981560099
+          ]
+        },
+        {
+          "saved_pct": -63.213404237681644,
+          "crossed_95_pct": [
+            -68.00492614161134,
+            -58.60112466628999
+          ]
+        },
+        {
+          "saved_pct": 46.12582822645943,
+          "crossed_95_pct": [
+            44.734094423501865,
+            47.465421608049866
+          ]
+        }
+      ]
+    }
+  },
+  "placement": {
+    "layouts": 14,
+    "mechanism_layouts": 10,
+    "independent_mechanism_roots": 4,
+    "local_shared_passes": 14,
+    "layout_details": {
+      "l01": {
+        "minimal_masks": [
+          "000"
+        ]
+      },
+      "l02": {
+        "minimal_masks": [
+          "P"
+        ]
+      },
+      "l03": {
+        "minimal_masks": [
+          "000"
+        ]
+      },
+      "l04": {
+        "minimal_masks": [
+          "P"
+        ]
+      }
+    },
+    "rule_counts": {
+      "transported_geometry": {
+        "minimal": 5,
+        "over_repair": 5
+      },
+      "collision_only": {
+        "minimal": 7,
+        "over_repair": 2,
+        "miss": 1
+      },
+      "component_only": {
+        "minimal": 9,
+        "miss": 1
+      },
+      "visible_tree": {
+        "minimal": 9,
+        "over_repair": 1
+      }
+    }
+  },
+  "dual_reference": {
+    "gather_q1": {
+      "exclusive": {
+        "layouts": 12,
+        "joint_passes": 12,
+        "score_vectors": 11322
+      },
+      "shared": {
+        "layouts": 12,
+        "joint_passes": 0
+      }
+    },
+    "gather_q4": {
+      "exclusive": {
+        "layouts": 12,
+        "joint_passes": 12,
+        "score_vectors": 11322
+      },
+      "shared": {
+        "layouts": 12,
+        "joint_passes": 0
+      }
+    },
+    "physical_q4": {
+      "exclusive": {
+        "layouts": 12,
+        "joint_passes": 0
+      },
+      "shared": {
+        "layouts": 12,
+        "joint_passes": 12
+      }
+    },
+    "f32k_shared_q1": {
+      "exclusive": {
+        "layouts": 8,
+        "joint_passes": 0,
+        "owner_passes": {
+          "0": 3,
+          "1": 0
+        }
+      }
+    },
+    "live_draft_gather_q4": {
+      "exclusive": {
+        "layouts": 3,
+        "joint_passes": 3,
+        "score_vectors": 2319
+      },
+      "shared": {
+        "layouts": 3,
+        "joint_passes": 0
+      }
+    }
+  }
+}

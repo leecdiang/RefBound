@@ -1,0 +1,19 @@
+{
+  "transaction": {
+    "replicates": 10000,
+    "seed": 32310000
+  },
+  "request_initial": {
+    "replicates": 10000,
+    "seed": 323600
+  },
+  "request_extension": {
+    "bootstrap": 10000,
+    "seed": 32382124,
+    "first_weight": 0.257567915949188,
+    "cohorts": 13,
+    "roots_per_cohort": 8,
+    "blocks_per_cohort": 2
+  },
+  "extension_planning_seed": 32371124
+}

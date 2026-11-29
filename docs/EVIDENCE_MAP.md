@@ -4,6 +4,39 @@ Follow a result from the bundled manuscript to its released inputs and reconstru
 
 [Artifact guide](README.md) · [Statistics](../reproduce/README.md) · [Figures and paper](../paper/README.md)
 
+## Version boundary
+
+The manuscript map below belongs to the frozen public artifact at
+[`de2192a57149150f4fea6811db2c3e8781563e2c`](https://github.com/leecdiang/RefBound/tree/de2192a57149150f4fea6811db2c3e8781563e2c).
+Its paper source, 33-page reconstruction, eight figures, 27 tables, original
+measurements and statistical expectations remain unchanged. Later experiments
+have the separate entry point and sampling units listed next.
+
+## Post-submission experiments
+
+Run `python3 reproduce/post_submission/reproduce.py`. Inputs below are relative
+to `reproduce/post_submission/`; each platform guide defines its arm names,
+reference, clock, estimator and field schema. Output goes to
+`reproduce/results/post_submission/`. Content fingerprints identify source
+objects without making a private download part of the public workflow.
+
+| Question / panel | Public per-unit inputs | CPU reconstruction | Scope |
+| --- | --- | --- | --- |
+| A5000 projection ablation and natural opportunity | [A5000 package](../reproduce/post_submission/a5000/README.md), ablation clocks and opportunity counts | Projection contrasts, warmup exclusion and opportunity denominators | Fixed transactions and a separate natural opportunity panel; these clocks are not complete-request speed estimates |
+| A5000 earlier stage rules and joined projection | Same package, `stage_masks.csv` and `joined_timings.csv` | Retained-mask qualification matrix and paired transaction timing | Recorded real-model qualification; CPU recount and saved timing reconstruction |
+| A5000 F32 V holdout | Same package, `f32v_masks.csv`, frozen predictions, layer-zero and propagation records | 64 mask outcomes, first-layer labels, exact minimal-set predictions, false admissions, dual-owner reference agreement | Eight controlled roots with fixed proposals; synthetic arithmetic has a separate executable replay |
+| A5000 owner gathering, confirmation and pressure | Same package, layout/service qualification and full service clocks | Failed port and repaired layout denominators; 40-pair × 4-block confirmation; equal-budget pressure | Natural capacity is 864 versus 432 MiB; equal-budget pressure is 432 MiB; reference and service-policy contrasts stay separate |
+| RTX historical naming and timing | [RTX package](../reproduce/post_submission/rtx/README.md), `timing_pairs.jsonl` | RUN-LOCAL/ROW-CROP fixed-transaction and complete-request effects, including their intervals | Complete requests: 136 independent inputs / 400 paired observations. Primary fixed transaction: 12 inputs × 6 blocks = 72 pairs; auxiliary geometries: 12 × 3 = 36 pairs each. The historical ROW-CROP name is retained explicitly |
+| RTX slot placement and dual reference | Same package, placement masks, deep-stage counts and `dual_reference_owners.jsonl` | Slot controls, layout denominators, shared/exclusive reference comparisons | Public synthetic arithmetic replay is separate from recorded native-kernel observations |
+| RTX publication census | Same package, `census_pairs.jsonl` | Original 166-pair cohort, amended unexposed strata, exact pair intervals and pair-clustered request intervals; blind and post-hoc q4 checks | Ordinary and long/short strata have separate denominators; actual publication and prefill-only argmax differences are queryable separately |
+| RTX matched-build context control | Same package, `matched_pairs.jsonl` and `matched_first_fork_events.jsonl` | 10/16 pairs, 12/32 requests; zero outcomes; 9/14 unexposed pairs; repeat/bridge checks; event ordering | The 16 pairs reuse census inputs and add no independent census observations. The 11/12 ordering result establishes temporal precedence only |
+| B570 physical split and whole-graph controls | [B570 package](../reproduce/post_submission/b570/README.md), `main_timings.csv` and `strong_timings.csv` | Every cell's LOCAL/SIMPLE ratio, paired boundary interaction, 64/65-row strong contrasts and intervals | Six timing blocks share one fixed tape; append time is distinct from live-draft and user-request time. CPU geometry replay is not Vulkan numerical replay |
+
+See the [post-submission scope guide](../reproduce/post_submission/README.md) and
+[public validation record](../reproduce/post_submission/VALIDATION.json) for what
+was actually executed in the clean CPU checkout. The frozen-paper statistics
+remain available through their original command below.
+
 ## Statistical reconstruction
 
 Run `python3 reproduce/scripts/reproduce.py` from the repository root. All output fields below are in `reproduce/results/recomputed.json`; input paths are relative to `reproduce/`.

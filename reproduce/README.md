@@ -1,8 +1,16 @@
-# Statistical reconstruction
+# Frozen-paper statistical reconstruction
 
 Reconstruct the saved-measurement results for **Recovering Parallelism under Fixed Numerical References in Quantized LLM Decoders**. This component includes the scalar records, fixed bootstrap draws, estimators and reference values needed by its public entry point.
 
 [Repository home](../README.md) · [Artifact guide](../docs/README.md) · [Evidence map](../docs/EVIDENCE_MAP.md) · [Detailed scope](SCOPE.md)
+
+## Post-submission results
+
+The [post-submission experiments](post_submission/README.md) have a separate CPU
+entry point, anonymous inputs, manifest and scope table. Run
+`python3 reproduce/post_submission/reproduce.py` from the repository root. The
+original command below continues to reconstruct the frozen paper results; its
+inputs, expectations, bootstrap draws and source identities are unchanged.
 
 ## Quick start
 

@@ -27,6 +27,8 @@ commands you changed in the rendered documentation.
 | Component | Command from the repository root |
 | --- | --- |
 | [Saved-measurement statistics](reproduce/README.md) | `python3 reproduce/scripts/reproduce.py` |
+| [Post-submission CPU reconstruction](reproduce/post_submission/README.md) | `python3 reproduce/post_submission/reproduce.py` |
+| [Public inventory and entry-point links](reproduce/post_submission/check_public.py) | `python3 reproduce/post_submission/check_public.py` |
 | [CPU source and state checks](runtime/README.md) | `python3 runtime/scripts/build_cpu.py --out /absolute/path/to/new-cpu-build --jobs 2` |
 | [Frozen paper and figures](paper/README.md) | `python3 paper/build.py --output /absolute/path/to/new-paper-build` |
 
@@ -43,6 +45,7 @@ in a component manifest, refresh its byte count and SHA-256 there first:
 
 - `paper/DELIVERY_MANIFEST.json`
 - `reproduce/MANIFEST.json`
+- `reproduce/post_submission/MANIFEST.json` (refresh this nested component before `reproduce/MANIFEST.json`)
 - `runtime/DELIVERY_MANIFEST.json`
 
 Then update `RELEASE_MANIFEST.json` for the changed documents, component manifests
