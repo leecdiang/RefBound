@@ -7,13 +7,13 @@
     },
     {
       "path": "LICENSE",
-      "bytes": 1070,
-      "sha256": "83169bf502e239e9a477a8bbc54b549d18da9084d6754263cc2d6a7383a9dc9e"
+      "bytes": 5172,
+      "sha256": "11525ccad274bde06995b06fd14bc1548738e1060c938b25c9cf19f4f0f554ce"
     },
     {
       "path": "README.md",
-      "bytes": 4177,
-      "sha256": "8e54d26c3018c45728e7ae16a45a3d06d2fc31dd92175c7edf10f0f010f2fecb"
+      "bytes": 4183,
+      "sha256": "64d8ef1828d9d1ed424ca9e1df011fc7c485c38274d1fe569d6966cad8770537"
     },
     {
       "path": "SCOPE.md",

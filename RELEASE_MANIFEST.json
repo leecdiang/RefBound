@@ -33,18 +33,18 @@
     },
     {
       "path": "CONTRIBUTING.md",
-      "bytes": 3079,
-      "sha256": "7ff5568c0b998f6fbe02f52ec23ead8a8c042327bdb280d4bdacccd2dac7049d"
+      "bytes": 3085,
+      "sha256": "caa178a5c58ae9177e8874eb902a35864ad94b547f94e38d3c929f0016a9e2a6"
     },
     {
       "path": "LICENSE.md",
-      "bytes": 1782,
-      "sha256": "14a5bc35b1e32a63a3677f3e4e2de55fb9288d5e7feb17f117ba6430d1422ce3"
+      "bytes": 1812,
+      "sha256": "fb8cdc9d5c45ac81d42c19d0d1c838dff8493af1586ff20117907b277fdf442c"
     },
     {
       "path": "README.md",
-      "bytes": 5945,
-      "sha256": "33a60ed2945b1c9306e24cadef5f4ea1322441924c43faad619e5025125d6fbe"
+      "bytes": 5969,
+      "sha256": "b8dc197aca6d3cead1eaa4051fbb1950f064947ef734387e233251090ab2f727"
     },
     {
       "path": "docs/EVIDENCE_MAP.md",
@@ -53,8 +53,8 @@
     },
     {
       "path": "docs/README.md",
-      "bytes": 4324,
-      "sha256": "dac2d9867bcf464c4c47aeb27f43104e74d0e62b3d78830cbd7e484e8f8752c0"
+      "bytes": 4330,
+      "sha256": "320feea95857240dba7a90d73e4308b698f40bf34ebd4af085a72a824c9d8d12"
     },
     {
       "path": "docs/RELEASE_CHECKLIST.md",
@@ -72,9 +72,9 @@
       "sha256": "b0795076b6787cb92063ffd73df82a6930705dca321b249e10a9ad5175428fff"
     },
     {
-      "path": "licenses/MIT.txt",
-      "bytes": 1070,
-      "sha256": "83169bf502e239e9a477a8bbc54b549d18da9084d6754263cc2d6a7383a9dc9e"
+      "path": "licenses/MITNC-1.0.txt",
+      "bytes": 5172,
+      "sha256": "11525ccad274bde06995b06fd14bc1548738e1060c938b25c9cf19f4f0f554ce"
     },
     {
       "path": "paper/DATA_MINIMIZATION.json",
@@ -84,12 +84,12 @@
     {
       "path": "paper/DELIVERY_MANIFEST.json",
       "bytes": 38248,
-      "sha256": "010367df5ec2a5bc6654c4ba730d5213c517a0c8123eef0ccafe4d71cb5db54c"
+      "sha256": "66fc83e99e01000c8c140bf0fb351934edbfa20f83eb9411c1d883b3618fa7cd"
     },
     {
       "path": "paper/README.md",
-      "bytes": 3175,
-      "sha256": "95c6d1450ad454b785e994409d3283387accc6cf69949cb18fb72f51a2b90395"
+      "bytes": 3181,
+      "sha256": "1c54ce6c11107f6a926264cd82413872c8e7fd993e07924dcd74d81333b70aa1"
     },
     {
       "path": "paper/VALIDATION.md",
@@ -108,8 +108,8 @@
     },
     {
       "path": "paper/figures/README.md",
-      "bytes": 2165,
-      "sha256": "0962f456904cf4cf8f3f9b9d8812bfb11af0d955a2469e7bb2c674c6d9e53873"
+      "bytes": 2171,
+      "sha256": "885663f0f7ac8a23c36c9ab51401b2f9829fdede4c19f72e978cbc553ed88b3b"
     },
     {
       "path": "paper/figures/alternatives/f02_layered.pdf",
@@ -1258,18 +1258,18 @@
     },
     {
       "path": "reproduce/LICENSE",
-      "bytes": 1070,
-      "sha256": "83169bf502e239e9a477a8bbc54b549d18da9084d6754263cc2d6a7383a9dc9e"
+      "bytes": 5172,
+      "sha256": "11525ccad274bde06995b06fd14bc1548738e1060c938b25c9cf19f4f0f554ce"
     },
     {
       "path": "reproduce/MANIFEST.json",
       "bytes": 2813,
-      "sha256": "08937e5bc76162c3c8c3f8c80b0283485333ac3c4cc425dc31267457d0800eba"
+      "sha256": "fb5a3cee1906a55b8e209c44024f75ecc7f163d1c1b3ca53180f97acd04bed51"
     },
     {
       "path": "reproduce/README.md",
-      "bytes": 4177,
-      "sha256": "8e54d26c3018c45728e7ae16a45a3d06d2fc31dd92175c7edf10f0f010f2fecb"
+      "bytes": 4183,
+      "sha256": "64d8ef1828d9d1ed424ca9e1df011fc7c485c38274d1fe569d6966cad8770537"
     },
     {
       "path": "reproduce/SCOPE.md",
@@ -1354,7 +1354,7 @@
     {
       "path": "runtime/DELIVERY_MANIFEST.json",
       "bytes": 267908,
-      "sha256": "9a398ddaffde42ceae4661f2137a2157acbe71f32b488c5b004114b5420e2830"
+      "sha256": "51858bfbefc5c41017403e69d7e64e963f08b260b9221e7de70dab290e94f0f9"
     },
     {
       "path": "runtime/EXCLUDED_BACKENDS.json",
@@ -1363,8 +1363,8 @@
     },
     {
       "path": "runtime/LICENSE",
-      "bytes": 1070,
-      "sha256": "83169bf502e239e9a477a8bbc54b549d18da9084d6754263cc2d6a7383a9dc9e"
+      "bytes": 5172,
+      "sha256": "11525ccad274bde06995b06fd14bc1548738e1060c938b25c9cf19f4f0f554ce"
     },
     {
       "path": "runtime/LICENSE_SCOPE.md",
@@ -1373,13 +1373,13 @@
     },
     {
       "path": "runtime/PROVENANCE.json",
-      "bytes": 292607,
-      "sha256": "1b0222ad6158d37eb92d7837cfddd4f72b754402062772d44228d3931a4206d6"
+      "bytes": 292614,
+      "sha256": "293afc5116cae64a376713144f8c432aab8d5288a81b87d110cad4727fba7642"
     },
     {
       "path": "runtime/README.md",
-      "bytes": 4574,
-      "sha256": "d5dd94063f0c9317ff4cf0ccba08f5f048585fcd3bbadb255f48b996f9413d61"
+      "bytes": 4580,
+      "sha256": "75c8918c456f864cda431d5fedd78221436f3282d0d00b1e9733a4ca4862593c"
     },
     {
       "path": "runtime/THIRD_PARTY.md",

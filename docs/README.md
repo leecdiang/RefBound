@@ -45,4 +45,4 @@ Historical archive hashes and private commit identifiers are provenance labels. 
 - [CITATION.cff](../CITATION.cff): paper citation; also identify the RefBound commit used.
 - [Contributing](../CONTRIBUTING.md): focused corrections, reproduction reports and manifest maintenance.
 - [Release checks](RELEASE_CHECKLIST.md): the original artifact validation record and steps to repeat for a release.
-- [Licensing](../LICENSE.md): MIT author software, CC BY 4.0 author materials and preserved third-party terms.
+- [Licensing](../LICENSE.md): MITNC-1.0 author software, CC BY 4.0 author materials and preserved third-party terms.

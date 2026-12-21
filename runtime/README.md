@@ -42,7 +42,7 @@ Historical measurements describe the archived deployment. Newly compiled binarie
 
 ## Licenses
 
-Original author additions use the repository's MIT license. Upstream and vendored components retain their own copyrights and licenses. `THIRD_PARTY.md` identifies the main included components. The root MIT file does not replace third-party terms. NVIDIA SDK components must be obtained separately under NVIDIA's terms.
+Original author additions use the repository's MITNC-1.0 license. Upstream and vendored components retain their own copyrights and licenses. `THIRD_PARTY.md` identifies the main included components. The root MIT file does not replace third-party terms. NVIDIA SDK components must be obtained separately under NVIDIA's terms.
 
 ## Excluded optional backends
 

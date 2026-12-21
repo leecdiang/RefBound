@@ -2,7 +2,7 @@
 
 Copyright (c) 2026 Chengzhan Li, for original author contributions.
 
-- Original software and packaging scripts: [MIT](licenses/MIT.txt).
+- Original software and packaging scripts: [MIT + NO CLAUDE (MITNC-1.0)](licenses/MITNC-1.0.txt).
 - Author-owned paper text, figures, tables, documentation and released measurements/data arrangement: [CC BY 4.0](licenses/CC-BY-4.0.txt). Attribute Chengzhan Li and the paper/project, and indicate modifications.
 - This grant covers only rights held by the author. It does not relicense benchmark datasets (including MATH, CodeContests and OASST), model weights, cited publications, or third-party source. No benchmark question/answer text or model weights are bundled.
 - llama.cpp/ggml and other third-party code retain their notices; consult runtime/THIRD_PARTY.md and runtime/LICENSE_SCOPE.md. This includes MIT, BSD-2-Clause and the retained Apache-2.0 Abseil portion.

@@ -1,6 +1,6 @@
 # Third-party dependencies
 
-The author's worker and packaging source retain the [MIT notice](LICENSE). The four-file native patch includes llama.cpp and ggml context and retains the [upstream MIT notice](LICENSE-LLAMA.txt). The pinned upstream source archive is downloaded separately. Its original license files and embedded notices remain in that archive and the materialized source tree.
+The author's worker and packaging source use [MITNC-1.0](LICENSE). The four-file native patch includes llama.cpp and ggml context and retains the [upstream MIT notice](LICENSE-LLAMA.txt). The pinned upstream source archive is downloaded separately. Its original license files and embedded notices remain in that archive and the materialized source tree.
 
 The worker uses nlohmann JSON from the pinned upstream archive. See the [nlohmann notice](LICENSE-JSONHPP.txt), [Apache-2.0 license](licenses/Apache-2.0.txt) and [Abseil notice](licenses/Abseil-NOTICE.txt) for its retained fallback.
 

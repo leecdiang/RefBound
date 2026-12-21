@@ -83,8 +83,8 @@
     {
       "path": "LICENSE",
       "class": "public-source",
-      "bytes": 1069,
-      "sha256": "81c30bf2c6302a4fb5389db58f37bffdb2afad3b0bcc8ef9ba2800333aa7e008"
+      "bytes": 5172,
+      "sha256": "11525ccad274bde06995b06fd14bc1548738e1060c938b25c9cf19f4f0f554ce"
     },
     {
       "path": "LICENSE-JSONHPP.txt",
@@ -185,8 +185,8 @@
     {
       "path": "THIRD_PARTY.md",
       "class": "public-record",
-      "bytes": 988,
-      "sha256": "aa213b5afdeef616cf70b79591a91a396d1aa459f48e83e18f076b08bb148278"
+      "bytes": 980,
+      "sha256": "a5a8773dfb3bd3bcd6ff725b22121cc28e4dac07144c4d53fd14cb78affe4e14"
     },
     {
       "path": "verify.py",

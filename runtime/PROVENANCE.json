@@ -7304,8 +7304,8 @@
     },
     {
       "path": "LICENSE",
-      "sha256": "83169bf502e239e9a477a8bbc54b549d18da9084d6754263cc2d6a7383a9dc9e",
-      "origin": "author-MIT"
+      "sha256": "11525ccad274bde06995b06fd14bc1548738e1060c938b25c9cf19f4f0f554ce",
+      "origin": "author-MITNC-1.0"
     },
     {
       "path": "licenses/llama-ggml-MIT.txt",

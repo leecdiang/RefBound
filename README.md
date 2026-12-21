@@ -102,4 +102,4 @@ Please cite the paper and identify the RefBound commit used. Machine-readable me
 
 ## License
 
-Author software is **MIT**; author-owned text, figures and released data are **CC BY 4.0**. Third-party components retain their own terms. See [LICENSE.md](LICENSE.md) for the component-level scope and notices.
+Author software is **MIT + NO CLAUDE (MITNC-1.0)**; author-owned text, figures and released data are **CC BY 4.0**. Third-party components retain their own terms. See [LICENSE.md](LICENSE.md) for the component-level scope and notices.

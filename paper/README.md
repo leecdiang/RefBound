@@ -40,4 +40,4 @@ Figure generation uses included frozen statistics and sidecars. The [statistical
 
 ## Licenses
 
-Author text, figures and data use CC BY 4.0; original Python packaging and plotting code use MIT. Third-party terms remain with their components: acmart is LPPL 1.3 or later (sources in `third_party/acmart`), `ACM-Reference-Format.bst` declares public domain, and DejaVu notices are in `figures/typography/LICENSE_DEJAVU`. See [LICENSE.md](../LICENSE.md) for the repository-wide scope.
+Author text, figures and data use CC BY 4.0; original Python packaging and plotting code use MITNC-1.0. Third-party terms remain with their components: acmart is LPPL 1.3 or later (sources in `third_party/acmart`), `ACM-Reference-Format.bst` declares public domain, and DejaVu notices are in `figures/typography/LICENSE_DEJAVU`. See [LICENSE.md](../LICENSE.md) for the repository-wide scope.

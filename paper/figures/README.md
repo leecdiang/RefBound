@@ -26,6 +26,6 @@ The three native CSV derivatives retain selected statistical fields and the orig
 
 ## Licenses and manuscript links
 
-Author text, figures and data use CC BY 4.0; original scripts use MIT, subject to the third-party terms in [LICENSE.md](../../LICENSE.md). DejaVu notices are retained in `typography/LICENSE_DEJAVU`.
+Author text, figures and data use CC BY 4.0; original scripts use MITNC-1.0, subject to the third-party terms in [LICENSE.md](../../LICENSE.md). DejaVu notices are retained in `typography/LICENSE_DEJAVU`.
 
 The bundled manuscript preserves its historical links, some of which identify private source archives. All inputs required by this public figure entry point are included here.

@@ -6,8 +6,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 3175,
-    "sha256": "95c6d1450ad454b785e994409d3283387accc6cf69949cb18fb72f51a2b90395"
+    "bytes": 3181,
+    "sha256": "1c54ce6c11107f6a926264cd82413872c8e7fd993e07924dcd74d81333b70aa1"
   },
   {
     "path": "VALIDATION.md",
@@ -26,8 +26,8 @@
   },
   {
     "path": "figures/README.md",
-    "bytes": 2165,
-    "sha256": "0962f456904cf4cf8f3f9b9d8812bfb11af0d955a2469e7bb2c674c6d9e53873"
+    "bytes": 2171,
+    "sha256": "885663f0f7ac8a23c36c9ab51401b2f9829fdede4c19f72e978cbc553ed88b3b"
   },
   {
     "path": "figures/alternatives/f02_layered.pdf",

@@ -56,4 +56,4 @@ The input is one private controller-admitted JSON record and optionally a finish
 
 ## License and scope
 
-Original frontend, readers, and scripts use the project's MIT license. Existing backend and dependencies retain their notices. The case index, author measurements and redacted derivatives use CC BY 4.0. See the [repository license](../../LICENSE.md), [runtime license scope](../LICENSE_SCOPE.md), and [third-party notices](../THIRD_PARTY.md). Separately acquired model weights and benchmark material retain their own terms.
+Original frontend, readers, and scripts use the project's MITNC-1.0 license. Existing backend and dependencies retain their notices. The case index, author measurements and redacted derivatives use CC BY 4.0. See the [repository license](../../LICENSE.md), [runtime license scope](../LICENSE_SCOPE.md), and [third-party notices](../THIRD_PARTY.md). Separately acquired model weights and benchmark material retain their own terms.

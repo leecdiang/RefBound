@@ -59,6 +59,6 @@ new inputs or expectations, describe that change and its provenance explicitly.
 ## Licensing and attribution
 
 Follow the component's existing terms and retain upstream notices. Original
-author software uses MIT; author-owned text, figures and released data use
+author software uses MITNC-1.0; author-owned text, figures and released data use
 CC BY 4.0. Third-party components retain their own licenses. See [LICENSE.md](LICENSE.md)
 for the scope and exceptions. Use [CITATION.cff](CITATION.cff) when citing the work.

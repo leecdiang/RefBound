@@ -44,4 +44,4 @@ This workflow reconstructs statistics from saved scalar measurements. Original m
 
 ## Licensing and attribution
 
-Author reconstruction code uses MIT (`LICENSE`). Author measurements, bootstrap index arrays and derived statistics use CC BY 4.0 (`licenses/CC-BY-4.0.txt`). Attribute Chengzhan Li and the paper, retain study identifiers and describe modifications. Benchmark identifiers are included; benchmark question text and solutions are not. Third-party model, benchmark and runtime terms remain unchanged; NumPy is an external dependency. See the [repository license guide](../LICENSE.md).
+Author reconstruction code uses MITNC-1.0 (`LICENSE`). Author measurements, bootstrap index arrays and derived statistics use CC BY 4.0 (`licenses/CC-BY-4.0.txt`). Attribute Chengzhan Li and the paper, retain study identifiers and describe modifications. Benchmark identifiers are included; benchmark question text and solutions are not. Third-party model, benchmark and runtime terms remain unchanged; NumPy is an external dependency. See the [repository license guide](../LICENSE.md).

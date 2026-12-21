@@ -24,8 +24,8 @@
     {
       "path": "runtime/local/README.md",
       "class": "public-record",
-      "bytes": 7480,
-      "sha256": "ba96979495b386efe8a26057d092b30c8d594842dc1ed6124ff8e2eceb8bb18d"
+      "bytes": 7486,
+      "sha256": "c7ba69c8c2fc0db8047030fc178a58dbe290979e0b3364143e396bbc62c88821"
     },
     {
       "path": "runtime/local/VALIDATION.json",
