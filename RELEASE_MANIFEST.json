@@ -17,9 +17,19 @@
       "sha256": "61e30a906466645023392aeac14babbb8563541886d2e984ad31b4aa58d8e54e"
     },
     {
+      "path": ".github/SECURITY.md",
+      "bytes": 512,
+      "sha256": "527462e15eaf832f96260523c1fd016c69ef8a420f578e70da1d37ab8badf1a4"
+    },
+    {
       "path": ".github/pull_request_template.md",
       "bytes": 657,
       "sha256": "39548215ab15f5159cc7bf8d1ceedbb872f871cb5a3aa114f748fda0f5eaa56f"
+    },
+    {
+      "path": ".github/workflows/reproduce.yml",
+      "bytes": 616,
+      "sha256": "9ce46209fe814f84f40c7493c53e7f7bd8ff5f772f7208f6449191920bd5f28d"
     },
     {
       "path": ".gitignore",
@@ -84,7 +94,7 @@
     {
       "path": "paper/DELIVERY_MANIFEST.json",
       "bytes": 38248,
-      "sha256": "66fc83e99e01000c8c140bf0fb351934edbfa20f83eb9411c1d883b3618fa7cd"
+      "sha256": "f3ba60d514033ab8264737febbd3b51e838da6e3ccbf21ed7667a6cb01320c6b"
     },
     {
       "path": "paper/README.md",
@@ -534,7 +544,7 @@
     {
       "path": "paper/figures/requirements.txt",
       "bytes": 122,
-      "sha256": "bab9e05694b37d2410ae19cc13ffaca14addbf95e97cc3c7bfb0e950655d11b3"
+      "sha256": "b9360d12b4115ed6dc99da0299dfbe7ffab9901d6ac864f3656b5a80abf0bbbd"
     },
     {
       "path": "paper/figures/results/BASELINE_VALUE_PRESERVATION.json",
